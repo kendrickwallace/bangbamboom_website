@@ -155,6 +155,11 @@ h1 .sub{color:var(--accent);font-weight:600}
 .issue-title{font:600 17px/1.25 var(--sans);text-wrap:balance}
 .issue-meta{font:11px var(--mono);color:var(--dim)}
 .issue-blurb{font-size:13px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.issue-rating{
+  display:inline-block;margin-left:8px;padding:1px 6px;
+  border:1px solid var(--accent);color:var(--accent);
+  font:600 10px var(--mono);letter-spacing:.06em;vertical-align:1px;
+}
 .issue-cta{
   margin-top:4px;align-self:start;height:38px;display:inline-flex;
   align-items:center;justify-content:center;padding:0 20px;
@@ -363,7 +368,7 @@ h1 .sub{color:var(--accent);font-weight:600}
         <img class="issue-cover" src="images/cover-cinnamon-and-honey.990b6859.webp" alt="Cover of Cinnamon and Honey, Issue 1" width="520" height="790" loading="lazy">
         <div class="issue-text">
           <div class="issue-title">Cinnamon and Honey</div>
-          <div class="issue-meta">Issue 1 · 22 pages</div>
+          <div class="issue-meta">Issue 1 · 22 pages<span class="issue-rating">MATURE 18+</span></div>
           <div class="issue-blurb"><!--TODO(Ken): blurb-->Second issue from the studio, start to finish in the browser.</div>
           <button class="issue-cta" type="button"
                   data-reader="issues/cinnamon-and-honey/reader.html" data-label="Cinnamon and Honey, Issue 1">READ NOW</button>
