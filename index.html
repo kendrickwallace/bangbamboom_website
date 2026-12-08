@@ -130,33 +130,34 @@ h1 .sub{color:var(--accent);font-weight:600}
 .step-title{font:600 15px var(--sans);color:var(--accent)}
 .step-desc{font-size:12.5px;line-height:1.45;color:var(--muted);text-wrap:pretty}
 
-/* ---------- published issue ---------- */
+/* ---------- published issues ---------- */
 .issue{
   padding:28px var(--pad);border-bottom:2px solid var(--rule);
-  display:flex;justify-content:center;
+  display:flex;flex-direction:column;align-items:center;gap:20px;
 }
-.issue-inner{
-  display:flex;gap:28px;align-items:center;
-  max-width:720px;width:100%;
+.issue-kicker{
+  font:500 11px var(--mono);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent);text-align:center;
 }
+.issue-shelf{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:28px 36px;max-width:1000px;width:100%;
+}
+.issue-card{display:flex;gap:20px;align-items:center;min-width:0}
 .issue-cover{
   /* height:auto is load-bearing: the img's height attribute is a
      presentational hint and would otherwise set the height outright,
      stretching the cover. */
-  width:180px;height:auto;flex:none;display:block;
+  width:150px;height:auto;flex:none;display:block;
   border:1px solid var(--rule);background:var(--field);
 }
-.issue-text{display:flex;flex-direction:column;gap:8px;min-width:0}
-.issue-kicker{
-  font:500 11px var(--mono);letter-spacing:.1em;
-  text-transform:uppercase;color:var(--accent);
-}
-.issue-title{font:600 19px/1.25 var(--sans);text-wrap:balance}
+.issue-text{display:flex;flex-direction:column;gap:7px;min-width:0}
+.issue-title{font:600 17px/1.25 var(--sans);text-wrap:balance}
 .issue-meta{font:11px var(--mono);color:var(--dim)}
 .issue-blurb{font-size:13px;line-height:1.5;color:var(--muted);text-wrap:pretty}
 .issue-cta{
-  margin-top:6px;align-self:start;height:40px;display:inline-flex;
-  align-items:center;justify-content:center;padding:0 22px;
+  margin-top:4px;align-self:start;height:38px;display:inline-flex;
+  align-items:center;justify-content:center;padding:0 20px;
   border:1px solid var(--accent);background:none;color:var(--accent);
   font:600 13px var(--sans);letter-spacing:.08em;cursor:pointer;
 }
@@ -224,6 +225,7 @@ h1 .sub{color:var(--accent);font-weight:600}
 @media (max-width:900px){
   .hero-mark{width:240px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .issue-shelf{grid-template-columns:1fr;gap:28px}
   .promise{border-right:0;border-bottom:1px solid var(--rule)}
   .promise:last-child{border-bottom:0}
 }
@@ -235,7 +237,7 @@ h1 .sub{color:var(--accent);font-weight:600}
   .steps{grid-template-columns:1fr;margin-bottom:32px}
   .step-shot{max-height:420px}
   .gate{padding:16px var(--pad) 28px}
-  .issue-inner{flex-direction:column;text-align:center;gap:18px}
+  .issue-card{flex-direction:column;text-align:center;gap:16px}
   .issue-cta{align-self:center}
   .reader{padding:12px}
 }
@@ -345,15 +347,28 @@ h1 .sub{color:var(--accent);font-weight:600}
   </div>
 
   <section class="issue">
-    <div class="issue-inner">
-      <img class="issue-cover" src="images/issue-1-cover.e835fcfa.webp" alt="Cover of Victoria Clarke and the Galton Conspiracy, Issue 1" width="520" height="790" loading="lazy">
-      <div class="issue-text">
-        <div class="issue-kicker">Made with Bang Bam Boom</div>
-        <div class="issue-title">Victoria Clarke and the Galton Conspiracy</div>
-        <div class="issue-meta">Issue 1 · 20 pages</div>
-        <div class="issue-blurb">Written, designed, drawn and lettered in the browser — start to finish, nothing drawn without approval. Read the first published issue.</div>
-        <button class="issue-cta" id="read-now" type="button">READ NOW</button>
-      </div>
+    <div class="issue-kicker">Made with Bang Bam Boom</div>
+    <div class="issue-shelf">
+      <article class="issue-card">
+        <img class="issue-cover" src="images/cover-victoria-clarke.80719aea.webp" alt="Cover of Victoria Clarke and the Galton Conspiracy, Issue 1" width="520" height="790" loading="lazy">
+        <div class="issue-text">
+          <div class="issue-title">Victoria Clarke and the Galton Conspiracy</div>
+          <div class="issue-meta">Issue 1 · 20 pages</div>
+          <div class="issue-blurb">Written, designed, drawn and lettered in the browser — start to finish, nothing drawn without approval.</div>
+          <button class="issue-cta" type="button"
+                  data-reader="issues/victoria-clarke/reader.html" data-label="Victoria Clarke and the Galton Conspiracy, Issue 1">READ NOW</button>
+        </div>
+      </article>
+      <article class="issue-card">
+        <img class="issue-cover" src="images/cover-cinnamon-and-honey.990b6859.webp" alt="Cover of Cinnamon and Honey, Issue 1" width="520" height="790" loading="lazy">
+        <div class="issue-text">
+          <div class="issue-title">Cinnamon and Honey</div>
+          <div class="issue-meta">Issue 1 · 22 pages</div>
+          <div class="issue-blurb"><!--TODO(Ken): blurb-->Second issue from the studio, start to finish in the browser.</div>
+          <button class="issue-cta" type="button"
+                  data-reader="issues/cinnamon-and-honey/reader.html" data-label="Cinnamon and Honey, Issue 1">READ NOW</button>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -383,7 +398,7 @@ h1 .sub{color:var(--accent);font-weight:600}
 
 </div>
 
-<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="Victoria Clarke and the Galton Conspiracy, Issue 1">
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="Comic reader">
   <div class="reader-panel">
     <button class="reader-close" id="reader-close" type="button">Close ✕</button>
     <iframe id="reader-frame" title="Comic reader" allowfullscreen></iframe>
@@ -515,8 +530,11 @@ const reader = document.getElementById('reader');
 const readerFrame = document.getElementById('reader-frame');
 let lastFocus = null;
 
-function openReader() {
-  if (!readerFrame.src) readerFrame.src = 'issue/reader.html';
+// Only load a reader when it is first opened, and only reload when switching
+// to a different issue — so reopening the same one keeps your place.
+function openReader(src, label) {
+  if (readerFrame.getAttribute('src') !== src) readerFrame.setAttribute('src', src);
+  reader.setAttribute('aria-label', label);
   lastFocus = document.activeElement;
   reader.hidden = false;
   document.body.style.overflow = 'hidden';
@@ -530,7 +548,9 @@ function closeReader() {
   if (lastFocus) lastFocus.focus();
 }
 
-document.getElementById('read-now').addEventListener('click', openReader);
+for (const btn of document.querySelectorAll('.issue-cta')) {
+  btn.addEventListener('click', () => openReader(btn.dataset.reader, btn.dataset.label));
+}
 document.getElementById('reader-close').addEventListener('click', closeReader);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeReader(); });
 // A click on the dim surround — but not inside the panel — closes the reader.

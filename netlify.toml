@@ -17,6 +17,6 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/issue/pages/*"
+  for = "/issues/:slug/pages/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
