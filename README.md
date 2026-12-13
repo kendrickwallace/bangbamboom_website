@@ -89,3 +89,14 @@ then open <http://localhost:8123>. There is nothing to build or install.
 - **Headless Chrome clamps the viewport to 500px minimum.** A screenshot
   requested narrower renders at 500 and is cropped — that looks exactly like a
   horizontal-overflow bug and is not one.
+- **The reader panel is positioned from JS, not centred by flex.** Flex put it
+  at `(viewport - panel) / 2`, a half pixel at every odd window width, and the
+  frame and everything the reader drew inside it inherited the offset. The
+  reader rounds its own page width to even pixels so a turning leaf's two
+  halves meet exactly; that care is wasted if the frame holding it starts half
+  a pixel off, because the leaf is composited on its own 3D layer and can round
+  the opposite way from the page beneath, opening a hairline along the fold.
+  `snapReaderPanel()` sizes and places it on whole **device** pixels — at 2x a
+  half CSS pixel is already whole, so it is left alone there; at 1x it is not,
+  which is where the seam shows. Measure with `getBoundingClientRect()`, never
+  by eye: the offset is invisible in a screenshot but not to the compositor.

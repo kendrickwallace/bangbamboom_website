@@ -532,8 +532,45 @@ openBtn.addEventListener('click', async () => {
    so reopening is instant and returns to the page you were on.
 ------------------------------------------------------------------ */
 const reader = document.getElementById('reader');
+const readerPanel = document.querySelector('.reader-panel');
 const readerFrame = document.getElementById('reader-frame');
 let lastFocus = null;
+
+/* Snap the panel to whole device pixels.
+
+   Flex centring puts the panel at (viewport - panel) / 2, which is a half
+   pixel whenever that difference is odd — at every odd window width, for a
+   fixed 1180px panel. The frame inherits the offset, and so does everything
+   the reader draws inside it. The reader itself is scrupulous about this: it
+   rounds its page width to an even number of pixels so the two halves of a
+   turning leaf meet exactly. That care is wasted if the frame holding it
+   starts half a pixel off, because the page-turn leaf is composited on its
+   own 3D layer and can round the opposite way from the flat page beneath it,
+   which opens a hairline along the fold.
+
+   So position the panel explicitly instead of letting flex do it, on whole
+   device pixels — a half CSS pixel is already whole at 2x, but not at 1x,
+   which is where the seam shows. Even dimensions keep the frame's own
+   interior even, so the book inside centres on an integer too. */
+function snapReaderPanel() {
+  if (reader.hidden) return;
+  const dpr = window.devicePixelRatio || 1;
+  const snap = (v) => Math.round(v * dpr) / dpr;
+  const pad = parseFloat(getComputedStyle(reader).paddingLeft) || 0;
+  const vw = window.innerWidth, vh = window.innerHeight;
+
+  let w = Math.min(1180, vw - 2 * pad);
+  let h = Math.min(920, vh - 2 * pad);
+  // Even, so the frame's interior (less the 2px borders) is even as well.
+  w = Math.max(2, Math.floor(w / 2) * 2);
+  h = Math.max(2, Math.floor(h / 2) * 2);
+
+  readerPanel.style.position = 'absolute';
+  readerPanel.style.width = w + 'px';
+  readerPanel.style.height = h + 'px';
+  readerPanel.style.left = snap((vw - w) / 2) + 'px';
+  readerPanel.style.top = snap((vh - h) / 2) + 'px';
+}
 
 // Only load a reader when it is first opened, and only reload when switching
 // to a different issue — so reopening the same one keeps your place.
@@ -542,6 +579,7 @@ function openReader(src, label) {
   reader.setAttribute('aria-label', label);
   lastFocus = document.activeElement;
   reader.hidden = false;
+  snapReaderPanel();
   document.body.style.overflow = 'hidden';
   document.getElementById('reader-close').focus();
 }
@@ -552,6 +590,8 @@ function closeReader() {
   document.body.style.overflow = '';
   if (lastFocus) lastFocus.focus();
 }
+
+window.addEventListener('resize', snapReaderPanel);
 
 for (const btn of document.querySelectorAll('.issue-cta')) {
   btn.addEventListener('click', () => openReader(btn.dataset.reader, btn.dataset.label));
