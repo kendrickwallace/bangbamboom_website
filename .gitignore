@@ -14,3 +14,4 @@ node_modules/
 
 # Internal working notes — not for the public repo.
 docs/
+__pycache__/

@@ -26,33 +26,105 @@ If a serverless function ever seems necessary here, something has gone wrong.
 | `index.html` | The whole site — markup, styles and the Clerk mount |
 | `images/` | Logo derivatives and the five step screenshots |
 | `Brand Assets/` | `BangBamBoom Logo with Alpha.png` — the 1254×1254 master |
+| `issues/<slug>/` | A comic: `reader.html` and its `pages/` pictures |
+| `tools/` | The scripts that build an issue, and the reader template |
 | `netlify.toml` | Static publish + security headers. No build command |
 
 Every logo size in `images/` is resampled from the alpha master. Always derive
 from it — the flat version without alpha has hard binary edges and looks
 stamped-out at small sizes.
 
-## The published issue
+## The published issues
 
-`issue/reader.html` is the page-turn reader the app exports, adapted here:
-paths repointed at WebP, repainted in the site palette, and taught to
-`postMessage` on Escape so the overlay can close. `images/issue-1-cover.webp`
-is the thumbnail on the landing page.
+`issues/<slug>/reader.html` is the comic reader; `issues/<slug>/pages/` holds
+its pictures and `images/cover-<slug>.<hash>.webp` the landing-page thumbnail.
 
-The reader and its ~5MB of pages load **only when READ NOW is pressed** — the
-iframe has no `src` until then, so the landing page stays around 600KB.
+The reader and its ~7MB of pages load **only when a READ button is pressed** —
+the iframe has no `src` until then, so the landing page stays around 600KB.
 
-To publish a new release, point the build script at the app's export
-directory:
+### How a page turn works
 
-    tools/build-issue.sh ~/Home/layout-lab/exports/issue-steam-powered-1/publish/release-N
+The page follows the pointer: drag from a corner or an edge and the page
+turns with it, completing if you let go past the spine and falling back if you
+let go before it. That is **StPageFlip** (`page-flip` 2.0.7, MIT), the same
+library the app uses, and it draws the turning page as one clipped shape, so
+no hairline shows at the fold. A hand-built curl did this before, slicing the
+page into strips that Safari antialiased separately.
 
-It resizes every page (spreads to 2000px, singles to 1000px, so each page is
-one height), rebuilds the cover thumbnail, and re-applies the reader edits
-above. 27MB of JPEG becomes about 5.5MB of WebP at no visible cost to the
-lettering. The script asserts on each reader edit, so if a future export
-changes the reader template it fails loudly rather than shipping a
-half-styled reader.
+The library is **inlined in the reader**, with its licence notice above it,
+and is served from this site. Nothing here loads from a CDN: a reader should
+never depend on a third party staying up. The library has had no release since
+2021, so treat the copy as ours — if it ever needs a patch, patch the copy and
+record it here.
+
+Two things about it that its README does not tell you, both already handled in
+`tools/reader-template.html`:
+
+- Its stylesheet, which the bundle injects itself, **misspells `.stf__wrapper`
+  as `.sft__wrapper`**, so with `autoSize: false` the wrapper gets no size.
+  The template sets `#flipbook .stf__wrapper{position:absolute;inset:0}` to
+  make up for it.
+- **Single-page view is decided by `minWidth`**, not by the window's shape, so
+  the reader sets `minWidth` on every resize to choose the mode itself. Two
+  pages are shown unless they would come out much smaller than one page alone
+  — a phone held upright — and then it shows one.
+
+### Rebuilding an issue
+
+Point the build script at the app's export directory:
+
+    tools/build-issue.sh <export>/publish/release-N <slug> "<title>" "<issue label>"
+
+e.g.
+
+    tools/build-issue.sh ~/Home/layout-lab/exports/issue-cinnamon-and-honey-1/publish/release-23 \
+      cinnamon-and-honey "Cinnamon and Honey" "Issue 1"
+
+It resizes every picture (spreads to 2000px, singles to 1000px, so each page
+is one height), rebuilds the cover thumbnail, repoints `index.html`, and
+renders the reader. 27MB of JPEG becomes about 7MB of WebP at no visible cost
+to the lettering.
+
+Which pictures to take, and their labels, come from the **export's own reader
+manifest**, not from a directory listing, so the build follows the app when it
+moves its files. Release 23 renamed the spread pictures from `pages/` to
+`spreads/` and gave `pages/` to the 26 single pages; nothing here needed
+changing.
+
+### The scripts
+
+| Script | What it does |
+|---|---|
+| `tools/build-issue.sh` | the entry point above; the work is in `build-issue.py` |
+| `tools/refresh-reader-template.py` | brings the app's reader across into `tools/reader-template.html` |
+| `tools/render-reader.py` | fills that template in for one issue |
+| `tools/rerender-readers.py` | re-renders on-site readers, pictures untouched |
+| `tools/test-pairing.py` | checks the page-pairing rule |
+
+**The site owns its reader template.** It is not patched out of each export at
+build time any more, because an export is not always there to patch — an issue
+outlives the release it came from, and Ken clears old releases off the disk.
+`rerender-readers.py` rebuilds a reader from the manifest inside the reader
+itself, so every issue can be brought forward without its export.
+
+When the app's reader changes, bring it across and re-render:
+
+    tools/refresh-reader-template.py <export>/reader/index.html
+    tools/rerender-readers.py
+
+`refresh-reader-template.py` asserts on every string it rewrites — palette,
+titles, manifest, the iframe Escape hook — so if the app's reader has moved on
+it fails loudly and names what no longer matches, rather than quietly writing
+a half-patched reader.
+
+### Pairing pages to openings
+
+With `showCover`, the library pairs its pages as `(0)`, `(1,2)`, `(3,4)` … so
+**a spread's left half has to land on an odd index**. Where it would not — a
+book with no front cover, a lone page mid-book — a blank page goes in first,
+or the spread is split across two openings. `render-reader.py` does this, by
+the same rule as the app; `tools/test-pairing.py` covers the shapes the site's
+own two issues do not reach.
 
 ## Going live
 
@@ -91,12 +163,21 @@ then open <http://localhost:8123>. There is nothing to build or install.
   horizontal-overflow bug and is not one.
 - **The reader panel is positioned from JS, not centred by flex.** Flex put it
   at `(viewport - panel) / 2`, a half pixel at every odd window width, and the
-  frame and everything the reader drew inside it inherited the offset. The
-  reader rounds its own page width to even pixels so a turning leaf's two
-  halves meet exactly; that care is wasted if the frame holding it starts half
-  a pixel off, because the leaf is composited on its own 3D layer and can round
-  the opposite way from the page beneath, opening a hairline along the fold.
-  `snapReaderPanel()` sizes and places it on whole **device** pixels — at 2x a
-  half CSS pixel is already whole, so it is left alone there; at 1x it is not,
-  which is where the seam shows. Measure with `getBoundingClientRect()`, never
-  by eye: the offset is invisible in a screenshot but not to the compositor.
+  frame and everything the reader drew inside it inherited the offset.
+  `snapReaderPanel()` sizes and places it on whole **device** pixels. Measure
+  with `getBoundingClientRect()`, never by eye: the offset is invisible in a
+  screenshot but not to the compositor.
+- **The hairline at the fold is gone, and not because of that.** It was chased
+  a long way — even pixels, device-pixel snapping, the page-turn geometry —
+  and the cause turned out to be the old hand-built curl: it sliced the page
+  into strips on a hinged leaf, Safari antialiased each strip on its own
+  layer, and perspective drew the leaf fractionally wider than the page
+  beneath it. StPageFlip draws the turning page as one clipped shape, so the
+  class of bug is gone rather than tuned away. Don't reintroduce a strip-based
+  turn.
+- **Headless Chrome cannot verify a page turn.** Under
+  `--virtual-time-budget` the library's animation never settles — it still
+  reads `flipping` seconds later — so every state you sample lags by one
+  action and looks like a navigation bug. Drive real Safari with
+  `safaridriver --port 4444` over WebDriver instead; a synthetic
+  `PointerEvent` cannot start a drag, so use W3C actions for that.
