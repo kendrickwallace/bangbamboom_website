@@ -196,6 +196,18 @@ h1 .sub{color:var(--accent);font-weight:600}
   font:600 12px var(--sans);cursor:pointer;
 }
 .reader-close:hover{background:var(--accent);color:var(--ground);border-color:var(--accent)}
+/* The mark above the panel, so the reader carries the brand. Placed by
+   snapReaderPanel(), which reserves the room for it; it stands down only in
+   a window too short to spare the height. logo-512 is reused on purpose —
+   the hero already loads it, so this costs no extra bytes and stays crisp
+   on a Retina screen. */
+.reader-logo{position:absolute;width:112px;height:112px;pointer-events:none;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
+.reader-logo[hidden]{display:none}
+/* The hero carries the same mark, and it ghosts through the backdrop directly
+   behind the reader's logo. It is decorative, so hide it while reading —
+   visibility, not display, so the page behind does not reflow. */
+body.reading .hero-mark{visibility:hidden}
 
 /* ---------- promises ---------- */
 .promises{
@@ -369,7 +381,7 @@ h1 .sub{color:var(--accent);font-weight:600}
         <div class="issue-text">
           <div class="issue-title">Cinnamon and Honey</div>
           <div class="issue-meta">Issue 1 · 22 pages<span class="issue-rating">TEEN 13+</span></div>
-          <div class="issue-blurb"><!--TODO(Ken): blurb-->Second issue from the studio, start to finish in the browser.</div>
+          <div class="issue-blurb"><em>Pele’s Kiss</em> — at Cook’s Lagoon, Cinnamon and Honey keep one bottle locked away: one sip and you fall for whoever hands it to you. Tonight the box comes open.</div>
           <button class="issue-cta" type="button"
                   data-reader="issues/cinnamon-and-honey/reader.html" data-label="Cinnamon and Honey, Issue 1">READ NOW</button>
         </div>
@@ -404,6 +416,7 @@ h1 .sub{color:var(--accent);font-weight:600}
 </div>
 
 <div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="Comic reader">
+  <img class="reader-logo" id="reader-logo" src="images/logo-512.png" alt="" width="112" height="112">
   <div class="reader-panel">
     <button class="reader-close" id="reader-close" type="button">Close ✕</button>
     <iframe id="reader-frame" title="Comic reader" allowfullscreen></iframe>
@@ -534,6 +547,7 @@ openBtn.addEventListener('click', async () => {
 const reader = document.getElementById('reader');
 const readerPanel = document.querySelector('.reader-panel');
 const readerFrame = document.getElementById('reader-frame');
+const readerLogo = document.getElementById('reader-logo');
 let lastFocus = null;
 
 /* Snap the panel to whole device pixels.
@@ -559,8 +573,17 @@ function snapReaderPanel() {
   const pad = parseFloat(getComputedStyle(reader).paddingLeft) || 0;
   const vw = window.innerWidth, vh = window.innerHeight;
 
+  // Room above the panel for the logo, when the window can spare it.
+  // Everywhere there is room, including phones: in portrait the page is
+  // bound by the width, so it leaves dead space above and below whatever we
+  // do, and the mark costs no comic at all. Only a window too short to give
+  // up the height stands it down.
+  const LOGO = 112, GAP = 8;
+  const showLogo = vh - 2 * pad >= 600;
+  const reserve = showLogo ? LOGO + GAP : 0;
+
   let w = Math.min(1180, vw - 2 * pad);
-  let h = Math.min(920, vh - 2 * pad);
+  let h = Math.min(920, vh - 2 * pad - reserve);
   // Even, so the frame's interior (less the 2px borders) is even as well.
   w = Math.max(2, Math.floor(w / 2) * 2);
   h = Math.max(2, Math.floor(h / 2) * 2);
@@ -569,7 +592,13 @@ function snapReaderPanel() {
   readerPanel.style.width = w + 'px';
   readerPanel.style.height = h + 'px';
   readerPanel.style.left = snap((vw - w) / 2) + 'px';
-  readerPanel.style.top = snap((vh - h) / 2) + 'px';
+  // Centre the logo and the panel together, as one block.
+  const top = snap((vh - h - reserve) / 2) + reserve;
+  readerPanel.style.top = top + 'px';
+
+  readerLogo.hidden = !showLogo;
+  readerLogo.style.left = snap((vw - LOGO) / 2) + 'px';
+  readerLogo.style.top = (top - reserve) + 'px';
 }
 
 // Only load a reader when it is first opened, and only reload when switching
@@ -581,6 +610,7 @@ function openReader(src, label) {
   reader.hidden = false;
   snapReaderPanel();
   document.body.style.overflow = 'hidden';
+  document.body.classList.add('reading');
   document.getElementById('reader-close').focus();
 }
 
@@ -588,6 +618,7 @@ function closeReader() {
   if (reader.hidden) return;
   reader.hidden = true;
   document.body.style.overflow = '';
+  document.body.classList.remove('reading');
   if (lastFocus) lastFocus.focus();
 }
 
