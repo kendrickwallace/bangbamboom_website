@@ -204,10 +204,14 @@ h1 .sub{color:var(--accent);font-weight:600}
 .reader-logo{position:absolute;width:112px;height:112px;pointer-events:none;
   filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
 .reader-logo[hidden]{display:none}
-/* The hero carries the same mark, and it ghosts through the backdrop directly
-   behind the reader's logo. It is decorative, so hide it while reading —
-   visibility, not display, so the page behind does not reflow. */
-body.reading .hero-mark{visibility:hidden}
+/* The backdrop is only 78% opaque, so whatever the reader happened to be
+   scrolled to still shows through it — the step artwork is bright enough to
+   read as a smeared picture behind the logo, worst in portrait where the gap
+   above the panel is largest. Suppress the page itself while reading; the
+   backdrop then sits on body's own --ground and is even everywhere, whatever
+   the scroll position. visibility, not display, so nothing reflows and the
+   scroll position survives. .reader is a sibling of .page, not a child. */
+body.reading .page{visibility:hidden}
 
 /* ---------- promises ---------- */
 .promises{
@@ -607,10 +611,13 @@ function openReader(src, label) {
   if (readerFrame.getAttribute('src') !== src) readerFrame.setAttribute('src', src);
   reader.setAttribute('aria-label', label);
   lastFocus = document.activeElement;
+  // Hide the page before the overlay is revealed, never after: the backdrop
+  // is composited the moment it appears, and on iOS that snapshot can outlive
+  // a later change — which is why rotating the phone used to clear it.
+  document.body.classList.add('reading');
+  document.body.style.overflow = 'hidden';
   reader.hidden = false;
   snapReaderPanel();
-  document.body.style.overflow = 'hidden';
-  document.body.classList.add('reading');
   document.getElementById('reader-close').focus();
 }
 
