@@ -16,6 +16,7 @@ notice above it; it comes across untouched and is served from this site, so a
 reader never depends on a third party staying up.
 """
 import re, sys, pathlib
+import importlib.util
 
 src = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__))
 out = pathlib.Path(__file__).resolve().parent / 'reader-template.html'
@@ -81,6 +82,18 @@ sub1('</body>',
      "<script>/* bangbamboom.com: in the site's overlay, Escape closes it. */\n"
      "document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&parent!==window)"
      "parent.postMessage('close-reader','*')});</script>\n</body>", 'iframe Escape hook')
+
+# --- zoom -----------------------------------------------------------------
+# The site adds zoom; the app has none. Kept in its own module so a refresh
+# re-applies it rather than losing it, and so it can be run against a template
+# that already exists. It asserts on every anchor, so if the app's reader moves
+# the stage or the footer this stops here instead of shipping a broken reader.
+# The filename has a hyphen, so it is loaded by path rather than imported.
+_spec = importlib.util.spec_from_file_location(
+    'zoom_patch', pathlib.Path(__file__).resolve().parent / 'zoom-patch.py')
+zoom_patch = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(zoom_patch)
+s = zoom_patch.apply(s)
 
 out.write_text(s, encoding='utf-8')
 print(f'{out.relative_to(pathlib.Path.cwd())} written from {src}')

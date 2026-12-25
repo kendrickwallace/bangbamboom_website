@@ -69,6 +69,50 @@ Two things about it that its README does not tell you, both already handled in
   pages are shown unless they would come out much smaller than one page alone
   — a phone held upright — and then it shows one.
 
+### How zoom works
+
+Pinch, double-tap, the wheel, the `+` / `−` buttons in the footer, and the
+`+` `-` `0` keys. It tops out at **3x**, in clean 1.5x steps: 100 → 150 → 225
+→ 300%. That is **Panzoom** (`@panzoom/panzoom` 4.6.2, MIT), vendored at
+`tools/vendor/panzoom-4.6.2.min.js` with its licence and inlined into the
+reader, like page-flip and for the same reason.
+
+The hard part is that **StPageFlip reads only `changedTouches[0]`** — it has
+no multitouch at all, so a pinch looks to it like a one-finger page-turn drag.
+The two libraries are kept apart like this:
+
+- At rest StPageFlip owns the pointer and the reader behaves exactly as it did
+  before. Panzoom is bound but `panOnlyWhenZoomed` keeps it quiet, and its
+  `handleStartEvent` is overridden to do nothing, because the stock one calls
+  `preventDefault` and would swallow the page turn.
+- When a second finger lands, the fold already begun by the first is cancelled
+  with `pf.userStop(pos, !pf.isUserMove)` and StPageFlip's handlers are
+  detached, so Panzoom has the gesture to itself. `ui.setHandlers()` re-reads
+  `this.onTouchStart` when it runs, so detaching and reattaching is safe.
+- Back at 100% the handlers go on again and turning resumes. Turning while
+  zoomed drops to 100% first, so a turn always animates an unscaled book.
+
+On a phone the footer drops the issue title and the percentage readout: a
+402px-wide frame cannot hold title, page nav, zoom control and — in the site's
+overlay — the Close button that floats over the bar's right-hand end. The page
+count says what the title's label did. `body.framed` marks the overlay case,
+so the gap left for that Close button is only reserved when it is really there.
+
+Three things worth knowing if you change it:
+
+- **`contain: 'outside'` needs `#pz` to fill the stage, not hug the book.** If
+  the box only wraps the letterboxed book, Panzoom scales it up to cover the
+  stage and the reader opens at 119% instead of 100%.
+- **Safari's WebDriver cannot test a pinch.** It collapses both touch
+  pointers into one `mouse` pointer with `pointerId: 1` and fires no
+  `touchstart` at all, so Panzoom never sees two pointers. Pinch has to be
+  driven with synthetic multi-pointer `PointerEvent`s instead.
+- **Zoom does not add resolution.** Every page ships at 1000px wide while the
+  source is about 1988px, so past roughly 2x you are magnifying, not revealing.
+  The lettering stays readable — that is what zoom is for here — but the
+  artwork softens. Shipping a 2x tier would roughly triple the 14 MB of page
+  art, so it has not been done.
+
 ### Rebuilding an issue
 
 Point the build script at the app's export directory:
@@ -99,6 +143,7 @@ changing.
 | `tools/refresh-reader-template.py` | brings the app's reader across into `tools/reader-template.html` |
 | `tools/render-reader.py` | fills that template in for one issue |
 | `tools/rerender-readers.py` | re-renders on-site readers, pictures untouched |
+| `tools/zoom-patch.py` | adds zoom to a reader; run by the refresh, or on its own |
 | `tools/test-pairing.py` | checks the page-pairing rule |
 
 **The site owns its reader template.** It is not patched out of each export at
@@ -115,7 +160,12 @@ When the app's reader changes, bring it across and re-render:
 `refresh-reader-template.py` asserts on every string it rewrites — palette,
 titles, manifest, the iframe Escape hook — so if the app's reader has moved on
 it fails loudly and names what no longer matches, rather than quietly writing
-a half-patched reader.
+a half-patched reader. It calls `zoom-patch.py` last, so a refresh keeps zoom
+instead of losing it; that patch asserts on its own anchors too.
+
+**The app's reader now inlines its own Bang Bam Boom mark** (a base64 PNG, as
+of release 25). The site puts its own mark above the reader panel, so a
+refresh needs to strip the app's or the reader will carry two.
 
 ### Pairing pages to openings
 
