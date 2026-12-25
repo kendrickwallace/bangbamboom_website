@@ -130,6 +130,41 @@ h1 .sub{color:var(--accent);font-weight:600}
 .step-title{font:600 15px var(--sans);color:var(--accent)}
 .step-desc{font-size:12.5px;line-height:1.45;color:var(--muted);text-wrap:pretty}
 
+/* ---------- one spread, three stages ---------- */
+/* Mirrors .issue's band shape (same padding, same closing rule) so the two
+   sections below the steps read as one family. The images carry their own
+   border and field, unlike .step-shot, because here they sit on the page
+   ground rather than inside a bordered card. */
+.progression{
+  padding:28px var(--pad);border-bottom:2px solid var(--rule);
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+}
+.progression-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:auto auto;
+  gap:20px 24px;max-width:1200px;width:100%;
+}
+/* Subgrid, as .step does: the three spreads were exported at very slightly
+   different heights (1027, 1028 and 1031 px), so left to themselves the
+   captions sit on three different baselines — a 2px stagger that reads as
+   sloppy in a row meant to look like one sequence. Borrowing the parent's
+   rows puts every caption on the same line. */
+.prog-item{
+  margin:0;min-width:0;
+  display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:9px;
+}
+.prog-shot{align-self:start}
+/* height:auto is load-bearing — the height attribute is only a hint for
+   the aspect ratio, and would otherwise set the height outright. */
+.prog-shot{
+  display:block;width:100%;height:auto;
+  border:1px solid var(--rule);background:var(--field);
+}
+.prog-cap{
+  font:500 11px var(--mono);letter-spacing:.08em;
+  text-transform:uppercase;color:var(--dim);text-align:center;
+}
+
 /* ---------- published issues ---------- */
 .issue{
   padding:28px var(--pad);border-bottom:2px solid var(--rule);
@@ -247,6 +282,10 @@ body.reading .page{visibility:hidden}
   .hero-mark{width:240px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .issue-shelf{grid-template-columns:1fr;gap:28px}
+  /* One column, not two: three items in two columns leaves an orphan, and
+     the sequence only reads in order. Capped so a stacked spread doesn't
+     stretch the full width of a tablet. */
+  .progression-grid{grid-template-columns:1fr;max-width:520px;gap:22px}
   .promise{border-right:0;border-bottom:1px solid var(--rule)}
   .promise:last-child{border-bottom:0}
 }
@@ -342,14 +381,14 @@ body.reading .page{visibility:hidden}
         <div class="step-title">Production Design</div>
         <div class="step-desc">Store all of your designs and visual reference in one place, sorted by category. Your approved designs drive the continuity and style used by the optional AI tools.</div>
       </div>
-      <img class="step-shot" src="images/step-02-style.webp" alt="A style candidate: a character rendered in the approved look" loading="lazy">
+      <img class="step-shot" src="images/step-02-design.webp" alt="A location design: the Cook's Lagoon tiki bar, rendered as an approved set" width="760" height="428" loading="lazy">
     </article>
     <article class="step">
       <div class="step-body">
         <div class="step-title">Character Style Sheets</div>
         <div class="step-desc">Every cast member gets an approved model sheet — the reason faces stay the same on page 1 and page 24.</div>
       </div>
-      <img class="step-shot" src="images/step-03-character.webp" alt="A character model sheet: four turnaround views and six expressions" loading="lazy">
+      <img class="step-shot" src="images/step-03-model-sheet.webp" alt="A character model sheet for Honey: five turnaround views and six expressions" width="760" height="570" loading="lazy">
     </article>
     <article class="step">
       <div class="step-body">
@@ -363,9 +402,31 @@ body.reading .page{visibility:hidden}
         <div class="step-title">Final Panel Art and Lettering</div>
         <div class="step-desc">Pencils to review, finals to letter, then publish to web, print and reader files.</div>
       </div>
-      <img class="step-shot" src="images/step-05-final.webp" alt="A finished, lettered two-page spread" loading="lazy">
+      <img class="step-shot" src="images/step-05-spread.webp" alt="A finished, lettered two-page spread from Cinnamon and Honey: full-color art with balloons, a sound effect and a full-bleed background" width="760" height="585" loading="lazy">
     </article>
   </div>
+
+  <!-- One spread carried through three stages. Deliberately not three more
+       step cards: it is a single spread, and the point is what changes
+       between the three, which only reads if they sit side by side at the
+       same size. -->
+  <section class="progression" aria-labelledby="progression-kicker">
+    <div class="issue-kicker" id="progression-kicker">One spread, three stages</div>
+    <div class="progression-grid">
+      <figure class="prog-item">
+        <img class="prog-shot" src="images/spread-1-blocking.webp" alt="The spread in 3D blocking: untextured figures posed in a grey set, with the lettering already placed" width="900" height="701" loading="lazy">
+        <figcaption class="prog-cap">3D Blocking</figcaption>
+      </figure>
+      <figure class="prog-item">
+        <img class="prog-shot" src="images/spread-2-pencils.webp" alt="The same spread in pencils: finished black-and-white line and tone in every panel" width="900" height="703" loading="lazy">
+        <figcaption class="prog-cap">Pencils</figcaption>
+      </figure>
+      <figure class="prog-item">
+        <img class="prog-shot" src="images/spread-3-color.webp" alt="The same spread in color: the finished, lettered pages" width="900" height="706" loading="lazy">
+        <figcaption class="prog-cap">Color and Lettering</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <section class="issue">
     <div class="issue-kicker">Made with Bang Bam Boom</div>
