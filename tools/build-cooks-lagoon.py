@@ -90,10 +90,49 @@ HIGHER_RES = {
     'recipe.jpg': _COMIC / 'Graphics Elements' / "Pele's Kiss Recipe Card.png",
 }
 
+# The whole cast, re-drawn by Ken at 5:7 and delivered in one folder on
+# 26 December 2026.
+#
+# These are NOT cropped, and that is a decision rather than an oversight. The
+# brief says the cast portraits are head-and-shoulders crops and rules out
+# pin-up framing; Ken's 5:7 art is framed looser than that. Both versions were
+# rendered side by side and put to him on 26 December 2026, and he chose to
+# show the art whole, so the brief's rule is superseded for the cast. Do not
+# "restore" a crop here without asking him first.
+#
+# Every card on the page was reshaped to 5:7 to match (see step 6), so cover
+# has almost nothing to trim: the only loss is about 1.3% of the width on
+# Cinnamon and Honey, whose 4px border leaves a picture box a shade squarer
+# than 5:7. Full height is shown everywhere.
+#
+# The width is per portrait because the cards are not the same size. Each is
+# roughly 3x the widest the card is ever drawn — measured in Safari across
+# 1440, 1180, 900 and 390px — which is as much as any current screen asks
+# for. The 1500px originals would be several times the bytes for nothing.
+PORTRAIT_DIR = ROOT / 'images' / 'Website Character Portraits'
+PORTRAITS = {
+    # design asset  ->  (file in PORTRAIT_DIR, encoded width)
+    'cinnamon.jpg': ('Cinnamon Web Portrait.png',       '540'),   # card 172px
+    'honey.jpg':    ('Honey Web Portrait.png',          '540'),
+    'walt.jpg':     ('Walt Web Portrait.png',           '840'),   # card up to 278px
+    'marcus.jpg':   ('Marcus Web Portrait.png',         '840'),
+    'teva.jpg':     ('Teva Web Portrait.png',           '840'),
+}
+
+# The two cats share one picture now, so their separate design assets are not
+# encoded at all. Ken drew them as a pair on 26 December 2026 after the
+# alternative — two half-width slices of the single portraits — turned out to
+# show only 48% of each cat and cut both tails off. Skipping them here is what
+# keeps a pair of unreferenced WebPs out of images/cooks-lagoon/.
+SKIP_ASSETS = {'tiger.jpg', 'cyclone.jpg'}
+
 # Images the page uses that the design package does not contain. Ken supplied
 # the Stolen Idol card on 25 December 2026, after the design was approved.
 EXTRA_ASSETS = {
-    'idol': ROOT / 'images' / 'Stolen Idol Drink Recipe.png',
+    'idol': (ROOT / 'images' / 'Stolen Idol Drink Recipe.png', None),
+    # Both cats in one 5:7 portrait. Sized like the regulars it sits beside,
+    # not like the recipe cards, which is why these carry their own width now.
+    'cats': (PORTRAIT_DIR / 'Combined Cats Web Portrait.png', '840'),
 }
 
 # The recipe cards are shown at up to 480 CSS px, so 1000 covers a 2x screen.
@@ -151,6 +190,63 @@ RULE_OLD = ('Every strange thing that happens at Cook&rsquo;s Lagoon has an ordi
 RULE_NEW = ('Strange things seem to happen at Cook&rsquo;s Lagoon. Is there some mystical '
             'force at work, or is it just coincidence? Or is it just the rum?')
 
+# ---------------------------------------------------------------------------
+# The cast descriptions, rewritten by Ken on 26 December 2026.
+#
+# Cinnamon's and Honey's were two paragraphs each and are now one, so the
+# second <p> of each is deleted rather than left behind empty. Ken's text had
+# "somepone" for "someone" in Marcus's line, and straight apostrophes
+# throughout; both are corrected here, the apostrophes to the &rsquo; the rest
+# of the page uses.
+#
+# Walt loses the only year left on the page: with the timeline gone, "Dado's
+# barback back in 1961" was the last date in the prose.
+# ---------------------------------------------------------------------------
+
+CINNAMON_OLD = ('She runs the bar and has seen it all: cynical, sarcastic and completely '
+                'sure of herself. She would never admit how much she likes Honey&rsquo;s '
+                'sunshine.')
+CINNAMON_NEW = ('She runs the bar and has seen it all: cynical, sarcastic and completely '
+                'sure of herself. She would never admit how much she likes Honey&rsquo;s '
+                'free spirit. She keeps Dado&rsquo;s spirit alive.')
+CINNAMON_DROP = ('\n<p style="margin: 0">Keeper of Dado&rsquo;s recipe box, and the only '
+                 'one who knows where the candles are.</p>')
+
+HONEY_OLD = ('Still learning the trade. Spontaneous, perky and impossible to discourage. '
+             'There is always a shaker, a tray or a bar towel in her hands.')
+HONEY_NEW = ('Still learning the trade. Spontaneous, perky and impossible to discourage. '
+             'She wears her plumeria on the side that says she is taken. She has no idea, '
+             'and wonders why nobody asks her out.')
+HONEY_DROP = ('\n<p style="margin: 0">She wears her plumeria on the side that says she is '
+              'taken. She has no idea, and wonders why nobody asks her out.</p>')
+
+WALT_OLD = ('Dado&rsquo;s barback back in 1961. Still on the corner stool, still '
+            'remembering everything, still not telling.')
+WALT_NEW = ('Walt has been a regular at Cook&rsquo;s since it opened. Still on the corner '
+            'stool, he remembers almost everything. What he doesn&rsquo;t remember, he '
+            'makes up.')
+
+MARCUS_OLD = ('Bookish, handsome and oblivious. Arrives with a paperback. Honey&rsquo;s '
+              'crush, right up until his boyfriend walks in.')
+MARCUS_NEW = ('Bookish, handsome and oblivious. He&rsquo;s Honey&rsquo;s type, but someone '
+              'else seems to have caught his eye.')
+
+TEVA_OLD = ('Marcus&rsquo;s Tahitian partner. Always knows exactly what Marcus is going '
+            'to order.')
+TEVA_NEW = ('A local surfer who hangs out at Cook&rsquo;s for a cool drink after hitting '
+            'the reef break.')
+
+CATS_OLD = 'The bar cats. They rule the rum shelves and have opinions about every customer.'
+CATS_NEW = ('The bar cats. They moved in one day and no one had the heart to kick them '
+            'out. They have opinions.')
+
+# Teva's role label. His description no longer says he is Marcus's partner,
+# and Marcus's new line only hints that someone has caught his eye — a card
+# headed "The boyfriend" directly beside it answers that hint before the
+# reader has a chance to wonder. Ken chose "The surfer" on 26 December 2026.
+TEVA_LABEL_OLD = '>The boyfriend<'
+TEVA_LABEL_NEW = '>The surfer<'
+
 # The interior photograph's caption, rewritten by Ken on 25 December 2026. The
 # design's original described the furniture; this one invites the reader in.
 # Ken's text read "no mater" and a straight apostrophe in "It's" — the typo is
@@ -162,8 +258,43 @@ CAPTION_NEW = ('Pull up a spot at the bar, have Cinnamon mix up a strong cocktai
                'you, and enjoy the view. It&rsquo;s stunning no matter which way you look.')
 
 
+STICKY_CSS = """
+/* The nav holds its place while the page scrolls under it.
+   Only from 1020px up, and that ceiling is the whole design problem rather
+   than a round number: the bar holds six links on one 58px row down to
+   1020px, wraps to two rows (108px) below that, and by phone widths is four
+   rows and 208px — 26% of a 390px phone, parked over the artwork for the
+   entire scroll. A bar that costs a quarter of the screen is worse than one
+   that scrolls away, so below 1020px it still scrolls away.
+   z-index stays under the reader overlay's 100. It does not need to compete:
+   body.cl-reading hides .cl-page, nav included, while the reader is open. */
+@media (min-width: 1020px){
+  .nav{position:sticky;top:0;z-index:50}
+  /* So the five section links land below the bar instead of behind it. One
+     rule on the scroller covers all of them, where scroll-margin would need
+     one per target, and this also applies when the browser restores a
+     position on reload. 58px is the bar's measured one-row height: it is
+     padding 6px twice plus a 46px link box. If the design changes either,
+     this number changes with it. */
+  html{scroll-padding-top:58px}
+}
+"""
+
+
 def fail(msg):
     sys.exit(f'build-cooks-lagoon: {msg}')
+
+
+def png_size(path):
+    """Width and height from a PNG's IHDR header.
+
+    Read by hand rather than with a decoder: this script's only dependency is
+    cwebp, and a portrait crop is not worth making it need an image library too.
+    """
+    head = path.read_bytes()[:24]
+    if head[:8] != b'\x89PNG\r\n\x1a\n' or head[12:16] != b'IHDR':
+        fail(f'{path.name} is not a PNG, so its size cannot be read for cropping')
+    return int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
 
 
 def sub1(s, old, new, what):
@@ -186,7 +317,7 @@ def build_images():
 
     mapping, total = {}, 0
     for f in sorted((DESIGN / 'assets').iterdir()):
-        if f.suffix.lower() not in ('.jpg', '.jpeg', '.png'):
+        if f.suffix.lower() not in ('.jpg', '.jpeg', '.png') or f.name in SKIP_ASSETS:
             continue
         # -q 80 is the site's encoder setting everywhere else; keep it here so
         # every image on the site is made the same way.
@@ -195,6 +326,23 @@ def build_images():
             print(f'  note: {source.name} not found, using the design copy of {f.name}')
             source = f
         size = ['-resize', CARD_WIDTH, '0'] if f.name == 'recipe.jpg' else []
+
+        # See PORTRAITS: shown whole, only scaled down.
+        if f.name in PORTRAITS:
+            fname, width = PORTRAITS[f.name]
+            portrait = PORTRAIT_DIR / fname
+            if not portrait.exists():
+                fail(f'portrait source not found: {portrait}')
+            pw, ph = png_size(portrait)
+            # The cards are 5:7 now, so art that is not stops the build rather
+            # than being silently cropped to fit.
+            if abs(pw / ph - 5 / 7) > 0.01:
+                fail(f'{portrait.name} is {pw}x{ph}, ratio {pw/ph:.3f}; the cards '
+                     f'are 5:7 ({5/7:.3f}). Re-export it or reshape the card.')
+            source = portrait
+            size = ['-resize', width, '0']
+            print(f'  {f.stem}: {pw}x{ph} (5:7) -> {width}px wide, uncropped')
+
         out = subprocess.run(['cwebp', '-quiet', '-q', '80', *size, str(source), '-o', '-'],
                              capture_output=True)
         if out.returncode != 0:
@@ -205,10 +353,11 @@ def build_images():
         (IMG_DIR / name).write_bytes(data)
         mapping[f'assets/{f.name}'] = f'../images/cooks-lagoon/{name}'
 
-    for key, src in EXTRA_ASSETS.items():
+    for key, (src, width) in EXTRA_ASSETS.items():
         if not src.exists():
             fail(f'extra asset {key} not found at {src}')
-        out = subprocess.run(['cwebp', '-quiet', '-q', '80', '-resize', CARD_WIDTH, '0',
+        out = subprocess.run(['cwebp', '-quiet', '-q', '80',
+                              '-resize', width or CARD_WIDTH, '0',
                               str(src), '-o', '-'], capture_output=True)
         if out.returncode != 0:
             fail(f'cwebp failed on {src.name}: {out.stderr.decode()[:200]}')
@@ -431,6 +580,103 @@ def build():
     s = sub1(s, RULE_OLD, RULE_NEW, 'house-rule paragraph')
     s = sub1(s, CAPTION_OLD, CAPTION_NEW, 'interior caption')
 
+    for old, new, what in ((CINNAMON_OLD, CINNAMON_NEW, 'Cinnamon'),
+                           (HONEY_OLD, HONEY_NEW, 'Honey'),
+                           (WALT_OLD, WALT_NEW, 'Walt'),
+                           (MARCUS_OLD, MARCUS_NEW, 'Marcus'),
+                           (TEVA_OLD, TEVA_NEW, 'Teva'),
+                           (CATS_OLD, CATS_NEW, 'Tiger and Cyclone')):
+        s = sub1(s, old, new, f'{what} description')
+    s = sub1(s, TEVA_LABEL_OLD, TEVA_LABEL_NEW, 'Teva role label')
+    for drop, what in ((CINNAMON_DROP, 'Cinnamon'), (HONEY_DROP, 'Honey')):
+        s = sub1(s, drop, '', f'{what} second paragraph')
+
+    # The cast cards go from 180x220 to 180x252, which is 5:7. Ken re-shot the
+    # portraits at 5:7 on 26 December 2026 and wants them shown whole; in the
+    # old 0.82 box, cover would have eaten the bottom quarter of each one.
+    # Both occurrences are the two portraits — nothing else on the page is
+    # 220px tall — so this is a sweep rather than two anchored edits.
+    if s.count('height: 220px') != 2:
+        fail(f"expected 2 portrait cards at 220px, found {s.count('height: 220px')}")
+    s = s.replace('height: 220px', 'height: 252px')
+
+    # The rest of the cast follows them to 5:7: the three regulars were square
+    # and the two cats were 1:2, both of which would have taken a bite out of
+    # a 5:7 portrait. Counts are asserted because these are sweeps.
+    for old_ar, n in (('aspect-ratio: 1 / 1', 3), ('aspect-ratio: 1 / 2', 2)):
+        if s.count(old_ar) != n:
+            fail(f'expected {n} cards at {old_ar}, found {s.count(old_ar)}')
+        s = s.replace(old_ar, 'aspect-ratio: 5 / 7')
+
+    # Safari will not give the three regulars a 5:7 box from aspect-ratio.
+    # Measured: the picture comes out 226x384, and 384 x 5/7 is 274 — the
+    # panel's *border-box* width, padding included, where the image's own
+    # content width is 226. So the ratio is resolved against the wrong number
+    # and the picture ends up too tall, which makes object-fit:cover throw
+    # away 48px of width, a fifth of the portrait. Wrapping the image in a
+    # div that also used aspect-ratio inherited the same bug.
+    #
+    # padding-bottom:140% is the pre-aspect-ratio way of holding a box open
+    # (7/5 of the width, expressed as a percentage of it) and percentage
+    # padding does resolve against the content width, so it lands exactly.
+    # Measured after this change: 226x316, ratio 0.714, nothing trimmed.
+    #
+    # The cats are left alone: they sit in a different box and already come
+    # out at 0.714 from aspect-ratio.
+    def pad_box(markup, who):
+        old_style = ('style="width: 100%; aspect-ratio: 5 / 7; object-fit: cover; '
+                     'object-position: top; border-radius: 8px"')
+        if old_style not in markup:
+            fail(f'{who}: portrait style not where it was expected')
+        inner = markup.replace(old_style,
+            'style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; '
+            'object-fit: cover; object-position: top; display: block"')
+        return ('<div style="position: relative; width: 100%; padding-bottom: 140%; '
+                'overflow: hidden; border-radius: 8px">' + inner + '</div>')
+
+    for who in ('Walt', 'Marcus', 'Teva'):
+        m = re.search(r'<img [^>]*alt="' + who + r':[^"]*"[^>]*>', s)
+        if not m:
+            fail(f'{who}: portrait img not found')
+        s = s[:m.start()] + pad_box(m.group(0), who) + s[m.end():]
+
+    # The cats, in one picture. They were two 5:7 portraits side by side,
+    # which at half a card wide came out 109x153 against the regulars' 226x316
+    # — so much smaller that this card's text began a hundred-odd pixels above
+    # everyone else's and the row stopped reading as one set. Stretching the
+    # pair to the regulars' height instead meant cropping each to a 109-wide
+    # slot: measured, that showed 48% of each cat and took both tails off.
+    #
+    # Ken drew them as a single 5:7 portrait instead, so this card is now built
+    # exactly like Walt's, Marcus's and Teva's — same box, same padding-bottom
+    # trick, nothing cropped. The two separate assets are skipped entirely
+    # (see SKIP_ASSETS), so their src attributes are never rewritten and the
+    # whole block below is replaced wholesale.
+    i = s.index('<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); '
+                'gap: 8px">')
+    if 'cyclone' not in s[i:i + 900]:
+        fail('the cat block is not where it was expected')
+    j = s.index('</div>', s.index('cyclone', i)) + len('</div>')
+    s = s[:i] + (
+        '<div style="position: relative; width: 100%; padding-bottom: 140%; '
+        'overflow: hidden; border-radius: 8px">'
+        f'<img src="{mapping["extra:cats"]}" '
+        'alt="Tiger and Cyclone, the bar cats: a striped ginger tabby with '
+        'half-closed eyes, cheek to cheek with a black and white cat" '
+        'style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; '
+        'object-fit: cover; object-position: top; display: block" loading="lazy">'
+        '</div>') + s[j:]
+
+    # Two alt texts described the old art. Ken's new portraits show Teva with
+    # his hair loose rather than tied back, and neither he nor Walt is doing
+    # what the old text says, so the descriptions are brought back in line.
+    s = sub1(s, 'Teva: dark hair tied back, a carved bone pendant, a wide smile',
+                'Teva: dark wavy hair to his shoulders, a carved bone hook pendant, '
+                'a quiet smile', 'Teva alt text')
+    s = sub1(s, 'Walt: an old man with a white beard and a battered straw hat, laughing',
+                'Walt: an old man with a white beard and a battered straw hat, smiling',
+                'Walt alt text')
+
     # 6. Issue buttons ------------------------------------------------------
     # Both issue articles carry the same button markup, so they are replaced
     # in document order: the first is Issue 1, the second Issue 2.
@@ -528,9 +774,15 @@ def build():
     s = s[:d_start] + new_drinks + s[d_end:]
 
     # 9. The reader overlay -------------------------------------------------
+    # overflow-x:clip, not the design's overflow:hidden. `hidden` makes this div
+    # a scroll container, and a sticky child of a scroll container that never
+    # itself scrolls never sticks — measured: the nav left the viewport
+    # entirely, top at -1200 after a 1200px scroll. `clip` does the same
+    # horizontal clipping without creating a scroll container, and leaves the
+    # vertical axis visible. See STICKY_CSS.
     s = sub1(s, '<div style="width: 100%; overflow: hidden">',
-                '<div class="cl-page" style="width: 100%; overflow: hidden">', 'page wrapper')
-    s = sub1(s, '</style>', READER_CSS + '</style>', 'stylesheet end')
+                '<div class="cl-page" style="width: 100%; overflow-x: clip">', 'page wrapper')
+    s = sub1(s, '</style>', READER_CSS + STICKY_CSS + '</style>', 'stylesheet end')
     s = sub1(s, '</body>', READER_HTML + READER_JS + '</body>', 'body end')
 
     # 11. Refuse an apostrophe Netlify would mangle --------------------------

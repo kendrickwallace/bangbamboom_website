@@ -10,12 +10,24 @@ Designs/
 # exports a site image is encoded from. Only the WebP the page actually
 # serves belongs in a public repo — the originals run to several megabytes
 # each. The logos are the one PNG the site serves, so they are kept.
+#
+# Each extension is listed twice on purpose. A leading images/ anchors the
+# pattern, and an anchored pattern with a single * matches only direct
+# children, so images/*.png would let images/Website Character Portraits/
+# straight into the repo — 18MB of it, as of 26 December 2026. The **/ form
+# covers any depth below images/ but not images/ itself, so both are needed.
 images/*.png
 images/*.jpg
 images/*.jpeg
 images/*.tif
 images/*.tiff
 images/*.psd
+images/**/*.png
+images/**/*.jpg
+images/**/*.jpeg
+images/**/*.tif
+images/**/*.tiff
+images/**/*.psd
 !images/logo-*.png
 
 # Never. This repo is public and has no backend.

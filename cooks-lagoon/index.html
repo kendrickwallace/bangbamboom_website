@@ -76,10 +76,30 @@ img{display:block;max-width:100%}
    it as a smear. Hide the page itself while reading; visibility, not display,
    so nothing reflows and the scroll position survives. */
 body.cl-reading .cl-page{visibility:hidden}
+
+/* The nav holds its place while the page scrolls under it.
+   Only from 1020px up, and that ceiling is the whole design problem rather
+   than a round number: the bar holds six links on one 58px row down to
+   1020px, wraps to two rows (108px) below that, and by phone widths is four
+   rows and 208px — 26% of a 390px phone, parked over the artwork for the
+   entire scroll. A bar that costs a quarter of the screen is worse than one
+   that scrolls away, so below 1020px it still scrolls away.
+   z-index stays under the reader overlay's 100. It does not need to compete:
+   body.cl-reading hides .cl-page, nav included, while the reader is open. */
+@media (min-width: 1020px){
+  .nav{position:sticky;top:0;z-index:50}
+  /* So the five section links land below the bar instead of behind it. One
+     rule on the scroller covers all of them, where scroll-margin would need
+     one per target, and this also applies when the browser restores a
+     position on reload. 58px is the bar's measured one-row height: it is
+     padding 6px twice plus a 46px link box. If the design changes either,
+     this number changes with it. */
+  html{scroll-padding-top:58px}
+}
 </style>
 </head>
 <body>
-<div class="cl-page" style="width: 100%; overflow: hidden">
+<div class="cl-page" style="width: 100%; overflow-x: clip">
 
 <nav class="nav" aria-label="Cook's Lagoon" style="background: #12423F; padding: 6px 32px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px">
@@ -136,22 +156,20 @@ body.cl-reading .cl-page{visibility:hidden}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px">
 <article style="background: #FFF8E7; color: #2B1A10; border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
-<img src="../images/cooks-lagoon/cinnamon.0bad55c7.webp" alt="Cinnamon: long dark curls, a red hibiscus in her hair, a level look" style="flex: 0 0 180px; width: 180px; height: 220px; object-fit: cover; object-position: top; border-radius: 8px; border: 4px solid #B32A18; box-sizing: border-box" loading="lazy">
+<img src="../images/cooks-lagoon/cinnamon.0a18fffd.webp" alt="Cinnamon: long dark curls, a red hibiscus in her hair, a level look" style="flex: 0 0 180px; width: 180px; height: 252px; object-fit: cover; object-position: top; border-radius: 8px; border: 4px solid #B32A18; box-sizing: border-box" loading="lazy">
 <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #B32A18">The bartender</div>
 <h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 44px; line-height: 1">Cinnamon</h3>
-<p style="margin: 0">She runs the bar and has seen it all: cynical, sarcastic and completely sure of herself. She would never admit how much she likes Honey&rsquo;s sunshine.</p>
-<p style="margin: 0">Keeper of Dado&rsquo;s recipe box, and the only one who knows where the candles are.</p>
+<p style="margin: 0">She runs the bar and has seen it all: cynical, sarcastic and completely sure of herself. She would never admit how much she likes Honey&rsquo;s free spirit. She keeps Dado&rsquo;s spirit alive.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase"><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Deadpan</span><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Unflappable</span><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Secretly soft</span></div>
 </div>
 </article>
 <article style="background: #FFF8E7; color: #2B1A10; border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
-<img src="../images/cooks-lagoon/honey.012975b8.webp" alt="Honey: wavy blonde hair, a white plumeria behind one ear, a big smile" style="flex: 0 0 180px; width: 180px; height: 220px; object-fit: cover; object-position: top; border-radius: 8px; border: 4px solid #E9B43A; box-sizing: border-box" loading="lazy">
+<img src="../images/cooks-lagoon/honey.9a1bc1a4.webp" alt="Honey: wavy blonde hair, a white plumeria behind one ear, a big smile" style="flex: 0 0 180px; width: 180px; height: 252px; object-fit: cover; object-position: top; border-radius: 8px; border: 4px solid #E9B43A; box-sizing: border-box" loading="lazy">
 <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #8A5A00">The new girl</div>
 <h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 44px; line-height: 1">Honey</h3>
-<p style="margin: 0">Still learning the trade. Spontaneous, perky and impossible to discourage. There is always a shaker, a tray or a bar towel in her hands.</p>
-<p style="margin: 0">She wears her plumeria on the side that says she is taken. She has no idea, and wonders why nobody asks her out.</p>
+<p style="margin: 0">Still learning the trade. Spontaneous, perky and impossible to discourage. She wears her plumeria on the side that says she is taken. She has no idea, and wonders why nobody asks her out.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase"><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Romantic</span><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Fearless</span><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Always scheming</span></div>
 </div>
 </article>
@@ -167,31 +185,28 @@ body.cl-reading .cl-page{visibility:hidden}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
 <article style="background: #FFF8E7; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<img src="../images/cooks-lagoon/walt.2df4a1a6.webp" alt="Walt: an old man with a white beard and a battered straw hat, laughing" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; border-radius: 8px" loading="lazy">
+<div style="position: relative; width: 100%; padding-bottom: 140%; overflow: hidden; border-radius: 8px"><img src="../images/cooks-lagoon/walt.650e4d9a.webp" alt="Walt: an old man with a white beard and a battered straw hat, smiling" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block" loading="lazy"></div>
 <div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #B32A18; margin-top: 6px">The old-timer</div>
 <h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 36px; line-height: 1">Walt</h3>
-<p style="margin: 0">Dado&rsquo;s barback back in 1961. Still on the corner stool, still remembering everything, still not telling.</p>
+<p style="margin: 0">Walt has been a regular at Cook&rsquo;s since it opened. Still on the corner stool, he remembers almost everything. What he doesn&rsquo;t remember, he makes up.</p>
 </article>
 <article style="background: #FFF8E7; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<img src="../images/cooks-lagoon/marcus.9b32d668.webp" alt="Marcus: tousled brown hair, glasses, an easy grin" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; border-radius: 8px" loading="lazy">
+<div style="position: relative; width: 100%; padding-bottom: 140%; overflow: hidden; border-radius: 8px"><img src="../images/cooks-lagoon/marcus.dd2bb1dd.webp" alt="Marcus: tousled brown hair, glasses, an easy grin" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block" loading="lazy"></div>
 <div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #B32A18; margin-top: 6px">The regular</div>
 <h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 36px; line-height: 1">Marcus</h3>
-<p style="margin: 0">Bookish, handsome and oblivious. Arrives with a paperback. Honey&rsquo;s crush, right up until his boyfriend walks in.</p>
+<p style="margin: 0">Bookish, handsome and oblivious. He&rsquo;s Honey&rsquo;s type, but someone else seems to have caught his eye.</p>
 </article>
 <article style="background: #FFF8E7; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<img src="../images/cooks-lagoon/teva.85c55c1a.webp" alt="Teva: dark hair tied back, a carved bone pendant, a wide smile" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; border-radius: 8px" loading="lazy">
-<div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #B32A18; margin-top: 6px">The boyfriend</div>
+<div style="position: relative; width: 100%; padding-bottom: 140%; overflow: hidden; border-radius: 8px"><img src="../images/cooks-lagoon/teva.ce793853.webp" alt="Teva: dark wavy hair to his shoulders, a carved bone hook pendant, a quiet smile" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block" loading="lazy"></div>
+<div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #B32A18; margin-top: 6px">The surfer</div>
 <h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 36px; line-height: 1">Teva</h3>
-<p style="margin: 0">Marcus&rsquo;s Tahitian partner. Always knows exactly what Marcus is going to order.</p>
+<p style="margin: 0">A local surfer who hangs out at Cook&rsquo;s for a cool drink after hitting the reef break.</p>
 </article>
 <article style="background: #FFF8E7; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<img src="../images/cooks-lagoon/tiger.6cd30ee3.webp" alt="Tiger, a striped tabby cat" style="width: 100%; aspect-ratio: 1 / 2; object-fit: cover; border-radius: 8px" loading="lazy">
-<img src="../images/cooks-lagoon/cyclone.ef2d7323.webp" alt="Cyclone, a black and white cat" style="width: 100%; aspect-ratio: 1 / 2; object-fit: cover; border-radius: 8px" loading="lazy">
-</div>
+<div style="position: relative; width: 100%; padding-bottom: 140%; overflow: hidden; border-radius: 8px"><img src="../images/cooks-lagoon/cats.133619aa.webp" alt="Tiger and Cyclone, the bar cats: a striped ginger tabby with half-closed eyes, cheek to cheek with a black and white cat" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block" loading="lazy"></div>
 <div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #B32A18; margin-top: 6px">The staff</div>
 <h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 36px; line-height: 1">Tiger &amp; Cyclone</h3>
-<p style="margin: 0">The bar cats. They rule the rum shelves and have opinions about every customer.</p>
+<p style="margin: 0">The bar cats. They moved in one day and no one had the heart to kick them out. They have opinions.</p>
 </article>
 </div>
 </div>
