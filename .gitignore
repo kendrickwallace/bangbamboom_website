@@ -6,6 +6,18 @@
 # Keep it off the public repo (large base64 payloads + app-repo material).
 Designs/
 
+# Source art dropped into images/ while working: the full-size renders and
+# exports a site image is encoded from. Only the WebP the page actually
+# serves belongs in a public repo — the originals run to several megabytes
+# each. The logos are the one PNG the site serves, so they are kept.
+images/*.png
+images/*.jpg
+images/*.jpeg
+images/*.tif
+images/*.tiff
+images/*.psd
+!images/logo-*.png
+
 # Never. This repo is public and has no backend.
 .env
 .env.*
