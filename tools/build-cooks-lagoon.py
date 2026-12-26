@@ -258,6 +258,14 @@ CAPTION_NEW = ('Pull up a spot at the bar, have Cinnamon mix up a strong cocktai
                'you, and enjoy the view. It&rsquo;s stunning no matter which way you look.')
 
 
+# The cast section's heading, broadened by Ken on 26 December 2026. "Stool" was
+# Walt's joke and only Walt's: his description still puts him on the corner
+# stool, and nobody else in the cast sits at the bar at all. "Place in the bar"
+# covers the whole room the portraits actually show.
+STOOL_OLD = 'Everybody has a favorite stool.'
+STOOL_NEW = 'Everybody has a favorite place in the bar.'
+
+
 STICKY_CSS = """
 /* The nav holds its place while the page scrolls under it.
    Only from 1020px up, and that ceiling is the whole design problem rather
@@ -579,6 +587,7 @@ def build():
     s = sub1(s, STORY_OLD, STORY_NEW, 'story-of-the-bar paragraph')
     s = sub1(s, RULE_OLD, RULE_NEW, 'house-rule paragraph')
     s = sub1(s, CAPTION_OLD, CAPTION_NEW, 'interior caption')
+    s = sub1(s, STOOL_OLD, STOOL_NEW, 'cast heading')
 
     for old, new, what in ((CINNAMON_OLD, CINNAMON_NEW, 'Cinnamon'),
                            (HONEY_OLD, HONEY_NEW, 'Honey'),
