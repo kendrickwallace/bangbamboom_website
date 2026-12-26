@@ -77,6 +77,35 @@ img{display:block;max-width:100%}
    so nothing reflows and the scroll position survives. */
 body.cl-reading .cl-page{visibility:hidden}
 
+/* The poster rail in the Cinnamon & Honey section.
+   The poster is placed in the cards' grid row only, not spanning the heading
+   row as well, so align-self:center centres it on the two character cards
+   rather than on the cards plus the heading. Ken asked for it level with the
+   cards on 26 December 2026; centring on the whole column would leave it
+   about 64px high of that.
+   Side by side only from 1020px up, and that number is measured rather than
+   round: the rail is 380px, the gap 44px, and each card needs about 500px
+   before its portrait and text stop sitting side by side, which with the
+   section's 32px padding puts the floor just under 1020. It also matches the
+   width at which the nav goes sticky, so the page changes shape once, not
+   twice. Below it everything stacks in DOM order: poster, heading, cards. */
+.cl-rail{display:flex;flex-direction:column;gap:32px}
+/* Stacked, the poster would otherwise stretch to the full column width: 955px
+   measured at a 1019px viewport, well past the 800px it is encoded at, and
+   bigger than anything else on the page. Held to the same 380px it gets beside
+   the cards, so it is one size at every width and 2x stays inside the encode.
+   align-self does double duty here: it centres across the flex column's cross
+   axis (horizontally) when stacked, and down the grid row (vertically) when
+   side by side. */
+.cl-rail-poster{align-self:center;width:100%;max-width:380px}
+@media (min-width: 1020px){
+  .cl-rail{display:grid;grid-template-columns:380px minmax(0,1fr);
+           column-gap:44px;row-gap:32px;align-items:start}
+  .cl-rail-poster{grid-column:1;grid-row:2;align-self:center;max-width:none}
+  .cl-rail-head{grid-column:2;grid-row:1}
+  .cl-rail-cards{grid-column:2;grid-row:2}
+}
+
 /* The nav holds its place while the page scrolls under it.
    Only from 1020px up, and that ceiling is the whole design problem rather
    than a round number: the bar holds six links on one 58px row down to
@@ -150,11 +179,13 @@ body.cl-reading .cl-page{visibility:hidden}
 
 <section id="girls" style="background: #1F6F6B; color: #FFF8E7; padding: 88px 32px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 12px">
+<div class="cl-rail">
+<div class="cl-rail-poster"><img src="../images/cooks-lagoon/poster.4d26389b.webp" alt="Poster for the comic Cinnamon and Honey, from creator Kendrick Wallace: at a beach bar in paradise. Honey in the foreground with a plumeria in her hair, Cinnamon behind her raising a cocktail shaker, the lagoon at sunset behind them" style="display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 18px 50px rgba(0,0,0,.45)" loading="lazy"></div>
+<div class="cl-rail-head"><div style="display: flex; flex-direction: column; gap: 12px">
 <div style="font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 15px; color: #F3D68A">Behind the bar</div>
 <h2 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: clamp(40px, 5vw, 60px); line-height: 1.05">Cinnamon &amp; Honey</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px">
+</div></div>
+<div class="cl-rail-cards"><div style="display: grid; grid-template-columns: 1fr; gap: 32px">
 <article style="background: #FFF8E7; color: #2B1A10; border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
 <img src="../images/cooks-lagoon/cinnamon.0a18fffd.webp" alt="Cinnamon: long dark curls, a red hibiscus in her hair, a level look" style="flex: 0 0 180px; width: 180px; height: 252px; object-fit: cover; object-position: top; border-radius: 8px; border: 4px solid #B32A18; box-sizing: border-box" loading="lazy">
 <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
@@ -173,6 +204,7 @@ body.cl-reading .cl-page{visibility:hidden}
 <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase"><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Romantic</span><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Fearless</span><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Always scheming</span></div>
 </div>
 </article>
+</div></div>
 </div>
 </div>
 </section>

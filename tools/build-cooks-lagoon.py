@@ -133,6 +133,11 @@ EXTRA_ASSETS = {
     # Both cats in one 5:7 portrait. Sized like the regulars it sits beside,
     # not like the recipe cards, which is why these carry their own width now.
     'cats': (PORTRAIT_DIR / 'Combined Cats Web Portrait.png', '840'),
+    # Ken's key art for the comic, delivered 26 December 2026. Shown in a
+    # 380px rail (see step 5b), so 800 covers a 2x screen with a little room.
+    # Encoded whole: the white margin is part of the picture here, not padding
+    # to be cropped. See the mount note in step 5b.
+    'poster': (ROOT / 'images' / 'Cinnamon and Honey Poster.png', '800'),
 }
 
 # The recipe cards are shown at up to 480 CSS px, so 1000 covers a 2x screen.
@@ -265,6 +270,37 @@ CAPTION_NEW = ('Pull up a spot at the bar, have Cinnamon mix up a strong cocktai
 STOOL_OLD = 'Everybody has a favorite stool.'
 STOOL_NEW = 'Everybody has a favorite place in the bar.'
 
+
+RAIL_CSS = """
+/* The poster rail in the Cinnamon & Honey section.
+   The poster is placed in the cards' grid row only, not spanning the heading
+   row as well, so align-self:center centres it on the two character cards
+   rather than on the cards plus the heading. Ken asked for it level with the
+   cards on 26 December 2026; centring on the whole column would leave it
+   about 64px high of that.
+   Side by side only from 1020px up, and that number is measured rather than
+   round: the rail is 380px, the gap 44px, and each card needs about 500px
+   before its portrait and text stop sitting side by side, which with the
+   section's 32px padding puts the floor just under 1020. It also matches the
+   width at which the nav goes sticky, so the page changes shape once, not
+   twice. Below it everything stacks in DOM order: poster, heading, cards. */
+.cl-rail{display:flex;flex-direction:column;gap:32px}
+/* Stacked, the poster would otherwise stretch to the full column width: 955px
+   measured at a 1019px viewport, well past the 800px it is encoded at, and
+   bigger than anything else on the page. Held to the same 380px it gets beside
+   the cards, so it is one size at every width and 2x stays inside the encode.
+   align-self does double duty here: it centres across the flex column's cross
+   axis (horizontally) when stacked, and down the grid row (vertically) when
+   side by side. */
+.cl-rail-poster{align-self:center;width:100%;max-width:380px}
+@media (min-width: 1020px){
+  .cl-rail{display:grid;grid-template-columns:380px minmax(0,1fr);
+           column-gap:44px;row-gap:32px;align-items:start}
+  .cl-rail-poster{grid-column:1;grid-row:2;align-self:center;max-width:none}
+  .cl-rail-head{grid-column:2;grid-row:1}
+  .cl-rail-cards{grid-column:2;grid-row:2}
+}
+"""
 
 STICKY_CSS = """
 /* The nav holds its place while the page scrolls under it.
@@ -686,6 +722,68 @@ def build():
                 'Walt: an old man with a white beard and a battered straw hat, smiling',
                 'Walt alt text')
 
+    # 5b. The Cinnamon & Honey poster ---------------------------------------
+    # Ken's key art, added 26 December 2026. It sits in the Cinnamon & Honey
+    # section, not the hero, and that was a considered choice: the hero's job
+    # on this page is to establish the bar, and its image slot is landscape,
+    # carries mix-blend-mode:multiply and a right-edge mask fade -- three
+    # treatments that all fight a dark 2:3 poster with a hard rectangular edge.
+    #
+    # Laid out as a left rail with the heading and both character cards to its
+    # right. Measured in Safari: that keeps the whole section inside one 1440px
+    # screen, against 1342px for a centred poster. The two cards drop to a
+    # single column as a result, which also gives their descriptions a better
+    # line length than the two-up they replace. The poster sits level with the
+    # two cards rather than with the heading -- see RAIL_CSS for how and why.
+    #
+    # The white margin baked into the PNG is kept rather than cropped. Ken
+    # evened it up on 26 December 2026 (it was 104px at the bottom against
+    # ~23px elsewhere, and he extended the artwork rather than just trimming
+    # the white) and chose on the same day to show the poster as a mounted
+    # print. Hence border-radius 4px, which rounds the mount; bare art on this
+    # page uses 10px. Do not "fix" this by cropping to the artwork.
+    #
+    # The script heading stays, so "Cinnamon & Honey" appears both in the
+    # poster's logotype and as the h2. Side by side on desktop that reads fine.
+    # Stacked on a phone the two sit one above the other; Ken saw that render
+    # and kept the heading anyway.
+    i = s.index('id="girls"')
+    end = s.index('</section>', i)
+    sec = s[i:end]
+
+    head_open = '<div style="display: flex; flex-direction: column; gap: 12px">'
+    grid_open = ('<div style="display: grid; grid-template-columns: '
+                 'repeat(auto-fit, minmax(320px, 1fr)); gap: 32px">')
+    tail = '</div>\n</div>'
+    for what, needle in (('heading block', head_open), ('card grid', grid_open)):
+        if sec.count(needle) != 1:
+            fail(f'the Cinnamon & Honey {what} is not where it was expected')
+
+    h0 = sec.index(head_open)
+    g0 = sec.index(grid_open)
+    h1 = sec.index('</div>\n' + grid_open) + len('</div>')
+    g1 = sec.rindex(tail) + len('</div>')
+    head, grid = sec[h0:h1], sec[g0:g1]
+    # One column, because the cards now share the row with the poster.
+    grid = grid.replace('repeat(auto-fit, minmax(320px, 1fr))', '1fr', 1)
+
+    # Added after the lazy-loading sweep in step 1, so it carries its own
+    # loading attribute. It is well below the fold.
+    poster = (f'<img src="{mapping["extra:poster"]}" '
+              'alt="Poster for the comic Cinnamon and Honey, from creator Kendrick '
+              'Wallace: at a beach bar in paradise. Honey in the foreground with a '
+              'plumeria in her hair, Cinnamon behind her raising a cocktail shaker, '
+              'the lagoon at sunset behind them" '
+              'style="display: block; width: 100%; height: auto; border-radius: 4px; '
+              'box-shadow: 0 18px 50px rgba(0,0,0,.45)" loading="lazy">')
+
+    rail = ('<div class="cl-rail">\n'
+            f'<div class="cl-rail-poster">{poster}</div>\n'
+            f'<div class="cl-rail-head">{head}</div>\n'
+            f'<div class="cl-rail-cards">{grid}</div>\n</div>')
+
+    s = s[:i] + sec[:h0] + rail + sec[g1:] + s[end:]
+
     # 6. Issue buttons ------------------------------------------------------
     # Both issue articles carry the same button markup, so they are replaced
     # in document order: the first is Issue 1, the second Issue 2.
@@ -791,7 +889,7 @@ def build():
     # vertical axis visible. See STICKY_CSS.
     s = sub1(s, '<div style="width: 100%; overflow: hidden">',
                 '<div class="cl-page" style="width: 100%; overflow-x: clip">', 'page wrapper')
-    s = sub1(s, '</style>', READER_CSS + STICKY_CSS + '</style>', 'stylesheet end')
+    s = sub1(s, '</style>', READER_CSS + RAIL_CSS + STICKY_CSS + '</style>', 'stylesheet end')
     s = sub1(s, '</body>', READER_HTML + READER_JS + '</body>', 'body end')
 
     # 11. Refuse an apostrophe Netlify would mangle --------------------------
