@@ -51,7 +51,17 @@ ISSUE_2_STATUS = 'Coming in January 2027'
 
 # The one issue with a reader on the site.
 READER_SRC = '../issues/cinnamon-and-honey/reader.html'
-READER_LABEL = "Cinnamon and Honey, Issue 1: Pele's Kiss"
+# The apostrophe is a typographic one (&rsquo;), and that is load-bearing, not
+# just good manners. Netlify's asset post-processing rewrites every <a> whose
+# href points at a .html page, to serve it at an extensionless "pretty" URL,
+# and re-serialises the whole tag in single quotes as it goes. Given a plain
+# ASCII ' in a neighbouring attribute it emits a backslash escape, which HTML
+# does not have: the browser ends the value at the backslash and reads the
+# rest as junk attributes. This link is the only <a> on the page pointing at
+# a .html file, so it is the only one exposed, and it carries a label that
+# wants an apostrophe. A &rsquo; gives Netlify nothing to escape. The guard in
+# step 11 keeps it that way.
+READER_LABEL = 'Cinnamon and Honey, Issue 1: Pele&rsquo;s Kiss'
 
 # ---------------------------------------------------------------------------
 # Copy the site says that the design file does not.
@@ -511,6 +521,17 @@ def build():
                 '<div class="cl-page" style="width: 100%; overflow: hidden">', 'page wrapper')
     s = sub1(s, '</style>', READER_CSS + '</style>', 'stylesheet end')
     s = sub1(s, '</body>', READER_HTML + READER_JS + '</body>', 'body end')
+
+    # 11. Refuse an apostrophe Netlify would mangle --------------------------
+    # See READER_LABEL. Any <a> whose href ends .html gets re-serialised on
+    # deploy, so a raw ' anywhere in that tag silently truncates an attribute
+    # on the live site and nowhere else. Caught here, because no test of the
+    # built file can see it: the damage is done after this page is served.
+    for m in re.finditer(r'<a\b[^>]*>', s):
+        tag = m.group(0)
+        if re.search(r'href="[^"]*\.html"', tag) and "'" in tag:
+            fail('a raw apostrophe in a link Netlify will rewrite; use '
+                 f'&rsquo; instead: {tag}')
 
     # 10. Refuse to ship anything that phones out ----------------------------
     off = re.findall(r'(?:src|href)="(https?://[^"]+)"', s)
