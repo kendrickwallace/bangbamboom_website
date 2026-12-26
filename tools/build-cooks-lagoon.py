@@ -151,6 +151,16 @@ RULE_OLD = ('Every strange thing that happens at Cook&rsquo;s Lagoon has an ordi
 RULE_NEW = ('Strange things seem to happen at Cook&rsquo;s Lagoon. Is there some mystical '
             'force at work, or is it just coincidence? Or is it just the rum?')
 
+# The interior photograph's caption, rewritten by Ken on 25 December 2026. The
+# design's original described the furniture; this one invites the reader in.
+# Ken's text read "no mater" and a straight apostrophe in "It's" — the typo is
+# corrected here and the apostrophe set as &rsquo;, which is what the rest of
+# the page's prose uses.
+CAPTION_OLD = ('The long bar. The glass floats and the pufferfish lamp change color '
+               'whenever they feel like it.')
+CAPTION_NEW = ('Pull up a spot at the bar, have Cinnamon mix up a strong cocktail for '
+               'you, and enjoy the view. It&rsquo;s stunning no matter which way you look.')
+
 
 def fail(msg):
     sys.exit(f'build-cooks-lagoon: {msg}')
@@ -419,6 +429,7 @@ def build():
     s = sub1(s, HEADING_OLD, HEADING_NEW, 'story-of-the-bar heading')
     s = sub1(s, STORY_OLD, STORY_NEW, 'story-of-the-bar paragraph')
     s = sub1(s, RULE_OLD, RULE_NEW, 'house-rule paragraph')
+    s = sub1(s, CAPTION_OLD, CAPTION_NEW, 'interior caption')
 
     # 6. Issue buttons ------------------------------------------------------
     # Both issue articles carry the same button markup, so they are replaced
