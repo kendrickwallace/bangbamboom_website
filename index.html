@@ -202,6 +202,17 @@ h1 .sub{color:var(--accent);font-weight:600}
   font:600 13px var(--sans);letter-spacing:.08em;cursor:pointer;
 }
 .issue-cta:hover{background:var(--accent);color:var(--ground)}
+/* The issue's own corner of the site, beside the reader button. A link, not
+   a second button: READ NOW opens the reader in place, this one navigates,
+   and they should not look like the same kind of thing. */
+.issue-actions{margin-top:4px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.issue-actions .issue-cta{margin-top:0}
+.issue-home{
+  font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  border-bottom:1px solid var(--rule);padding-bottom:2px;
+}
+.issue-home:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
 /* ---------- reader overlay ---------- */
 /* A pane over the page, not a replacement for it: the site stays visible
@@ -298,7 +309,10 @@ body.reading .page{visibility:hidden}
   .step-shot{max-height:420px}
   .gate{padding:16px var(--pad) 28px}
   .issue-card{flex-direction:column;text-align:center;gap:16px}
+  /* The card centres on a phone, so its row of actions has to centre too —
+     align-self on the button alone would not move the row. */
   .issue-cta{align-self:center}
+  .issue-actions{justify-content:center}
   .reader{padding:12px}
 }
 
@@ -447,8 +461,11 @@ body.reading .page{visibility:hidden}
           <div class="issue-title">Cinnamon and Honey</div>
           <div class="issue-meta">Issue 1 · 22 pages<span class="issue-rating">TEEN 13+</span></div>
           <div class="issue-blurb"><em>Pele’s Kiss</em> — at Cook’s Lagoon, Cinnamon and Honey keep one bottle locked away: one sip and you fall for whoever hands it to you. Tonight the box comes open.</div>
-          <button class="issue-cta" type="button"
-                  data-reader="issues/cinnamon-and-honey/reader.html" data-label="Cinnamon and Honey, Issue 1">READ NOW</button>
+          <div class="issue-actions">
+            <button class="issue-cta" type="button"
+                    data-reader="issues/cinnamon-and-honey/reader.html" data-label="Cinnamon and Honey, Issue 1">READ NOW</button>
+            <a class="issue-home" href="cooks-lagoon/">Visit Cook’s Lagoon →</a>
+          </div>
         </div>
       </article>
     </div>

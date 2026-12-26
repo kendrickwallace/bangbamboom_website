@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cook's Lagoon | Cinnamon &amp; Honey</title>
+<meta name="description" content="Cook’s Lagoon: a thatch-roofed beach bar in French Polynesia with stunning views, a secret recipe box on the back bar, and two bartenders who keep it all running. Home of the comic Cinnamon &amp; Honey.">
+<meta property="og:title" content="Cook’s Lagoon | Cinnamon &amp; Honey">
+<meta property="og:description" content="Is it magic, or is it just the booze? Home of the comic Cinnamon &amp; Honey.">
+<meta property="og:image" content="https://bangbamboom.com/images/cooks-lagoon/cover1.99ecc947.webp">
+<meta property="og:url" content="https://bangbamboom.com/cooks-lagoon/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/kaushan-script-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Kaushan Script and Josefin Sans, served by this site rather than by Google.
+   The rest of bangbamboom.com makes no request to any third party and its
+   tests check for exactly that; a page that phoned out for its fonts would be
+   the first crack in it, would hand every visitor's IP address to Google, and
+   would silently lose its whole look anywhere Google is slow or blocked.
+   Both families are SIL Open Font License 1.1 — see fonts/OFL-*.txt, carried
+   alongside them the way the reader carries Panzoom's MIT text.
+
+   Josefin Sans is one variable file covering the whole weight axis, so it is
+   declared once as a range rather than three times at 400, 600 and 700. */
+@font-face{
+  font-family:'Josefin Sans';font-style:normal;font-weight:100 700;
+  font-display:swap;src:url(fonts/josefin-sans-latin.woff2) format('woff2');
+}
+@font-face{
+  font-family:'Kaushan Script';font-style:normal;font-weight:400;
+  font-display:swap;src:url(fonts/kaushan-script-latin.woff2) format('woff2');
+}
+body{margin:0;background:#F6E9CC;color:#2B1A10;font-family:'Josefin Sans',system-ui,sans-serif;font-size:18px;line-height:1.6}
+a{color:#1F6F6B}a:hover{color:#12423F}
+img{display:block;max-width:100%}
+.btn{display:inline-block;padding:14px 26px 11px;border-radius:999px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px;text-decoration:none}
+.btn-red{background:#B32A18;color:#FFF8E7}.btn-red:hover{background:#8F1F10;color:#FFF8E7}
+.btn-line{border:2px solid #1F6F6B;color:#1F6F6B}.btn-line:hover{background:#1F6F6B;color:#FFF8E7}
+.btn-gold{background:#E9B43A;color:#2B1A10}.btn-gold:hover{background:#F5C95A;color:#2B1A10}
+.btn-ghost{border:2px solid #E9B43A;color:#F3D68A}.btn-ghost:hover{background:#E9B43A;color:#2B1A10}
+.nav a{color:#FFF8E7;text-decoration:none;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px;padding:12px 4px}
+.nav a:hover{color:#F3D68A}
+.dark a:not(.btn){color:#F3D68A}.dark a:not(.btn):hover{color:#FFF8E7}
+
+/* The comic reader, as an overlay on this page rather than a trip to the dark
+   main site. Same behaviour as the reader on the home page — whole-pixel
+   panel, Escape, click-outside, focus returned — but dressed in the bar's own
+   colours, because the brief says this page keeps its daytime look. */
+.cl-reader{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(11,8,6,.82);
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  display:flex;align-items:center;justify-content:center;padding:40px;
+}
+.cl-reader[hidden]{display:none}
+.cl-reader-panel{
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+  width:min(1180px,100%);height:min(920px,100%);
+  background:#0B0806;border:2px solid #12423F;border-radius:6px;
+  box-shadow:0 24px 70px rgba(0,0,0,.65);
+}
+.cl-reader iframe{flex:1;width:100%;border:0;display:block}
+/* Sits in the reader's own footer bar, whose right-hand column it leaves
+   clear — the reader adds body.framed when it is in a frame for just this. */
+.cl-reader-close{
+  position:absolute;bottom:6px;right:12px;z-index:2;
+  height:32px;padding:0 14px;border:1px solid #1F6F6B;border-radius:999px;
+  background:#12423F;color:#FFF8E7;
+  font:700 12px 'Josefin Sans',system-ui,sans-serif;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer;
+}
+.cl-reader-close:hover{background:#E9B43A;color:#2B1A10;border-color:#E9B43A}
+/* The backdrop is not fully opaque, so the page would otherwise show through
+   it as a smear. Hide the page itself while reading; visibility, not display,
+   so nothing reflows and the scroll position survives. */
+body.cl-reading .cl-page{visibility:hidden}
+</style>
+</head>
+<body>
+<div class="cl-page" style="width: 100%; overflow: hidden">
+
+<nav class="nav" aria-label="Cook's Lagoon" style="background: #12423F; padding: 6px 32px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px">
+<a href="../">&larr; Bang! Bam! Boom!</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 28px">
+<a href="#story">The Bar</a>
+<a href="#girls">Cinnamon &amp; Honey</a>
+<a href="#regulars">The Regulars</a>
+<a href="#issues">The Issues</a>
+<a href="#drinks">The Drinks</a>
+</div>
+</div>
+</nav>
+
+<header style="background: #FFF8E7; padding: 56px 32px 40px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<div style="font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 15px; color: #B32A18">Paradise &middot; French Polynesia</div>
+<h1 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: clamp(56px, 8vw, 104px); line-height: .95; color: #1F6F6B">Cook&rsquo;s Lagoon</h1>
+<p style="margin: 0; font-size: 26px; line-height: 1.35; font-weight: 600">Is it magic, or is it just the booze?</p>
+<p style="margin: 0; max-width: 460px">A thatch-roofed beach bar with stunning views, a secret recipe box on the back bar, and two bartenders who keep it all running. Home of the comic <em>Cinnamon &amp; Honey</em>.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
+<a class="btn btn-red" href="#issues">Read the comic</a>
+<a class="btn btn-line" href="#regulars">Meet the regulars</a>
+</div>
+</div>
+<div style="flex: 1.5 1 480px; min-width: 0">
+<img src="../images/cooks-lagoon/hero.33ebc511.webp" alt="Cook's Lagoon, a thatched open-air bar on a small sandy beach with palms, wicker tables and a teal sign on the roof" style="width: 100%; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(to right, #000 90%, transparent); mask-image: linear-gradient(to right, #000 90%, transparent)">
+</div>
+</div>
+</header>
+
+<section id="story" style="padding: 88px 32px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<div style="font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 15px; color: #B32A18">The story of the bar</div>
+<h2 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; color: #1F6F6B">The bar that Dado built.</h2>
+<p style="margin: 0">Cook&rsquo;s Lagoon was founded by a Filipino bartender named Dado, who named his bar for Captain Cook. He kept his best recipes locked away, and his secret mixes were never revealed. When Dado passed he left the bar, the recipes and the view to the lagoon to the only family he had&mdash;the two women who worked for him.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start">
+<figure style="flex: 1.2 1 460px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="../images/cooks-lagoon/interior.a51a6d99.webp" alt="Inside Cook's Lagoon: a long bamboo bar with wicker stools, shelves of bottles, and glass fish-float lamps hanging from the thatch" style="width: 100%; border-radius: 6px; border: 6px solid #FFF8E7; box-shadow: 0 10px 30px rgba(43,26,16,.25); box-sizing: border-box" loading="lazy">
+<figcaption style="font-size: 16px; color: #5A4330">The long bar. The glass floats and the pufferfish lamp change color whenever they feel like it.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="girls" style="background: #1F6F6B; color: #FFF8E7; padding: 88px 32px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 15px; color: #F3D68A">Behind the bar</div>
+<h2 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: clamp(40px, 5vw, 60px); line-height: 1.05">Cinnamon &amp; Honey</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px">
+<article style="background: #FFF8E7; color: #2B1A10; border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<img src="../images/cooks-lagoon/cinnamon.0bad55c7.webp" alt="Cinnamon: long dark curls, a red hibiscus in her hair, a level look" style="flex: 0 0 180px; width: 180px; height: 220px; object-fit: cover; object-position: top; border-radius: 8px; border: 4px solid #B32A18; box-sizing: border-box" loading="lazy">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #B32A18">The bartender</div>
+<h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 44px; line-height: 1">Cinnamon</h3>
+<p style="margin: 0">She runs the bar and has seen it all: cynical, sarcastic and completely sure of herself. She would never admit how much she likes Honey&rsquo;s sunshine.</p>
+<p style="margin: 0">Keeper of Dado&rsquo;s recipe box, and the only one who knows where the candles are.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase"><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Deadpan</span><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Unflappable</span><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Secretly soft</span></div>
+</div>
+</article>
+<article style="background: #FFF8E7; color: #2B1A10; border-radius: 10px; padding: 32px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<img src="../images/cooks-lagoon/honey.012975b8.webp" alt="Honey: wavy blonde hair, a white plumeria behind one ear, a big smile" style="flex: 0 0 180px; width: 180px; height: 220px; object-fit: cover; object-position: top; border-radius: 8px; border: 4px solid #E9B43A; box-sizing: border-box" loading="lazy">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #8A5A00">The new girl</div>
+<h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 44px; line-height: 1">Honey</h3>
+<p style="margin: 0">Still learning the trade. Spontaneous, perky and impossible to discourage. There is always a shaker, a tray or a bar towel in her hands.</p>
+<p style="margin: 0">She wears her plumeria on the side that says she is taken. She has no idea, and wonders why nobody asks her out.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase"><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Romantic</span><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Fearless</span><span style="padding: 7px 14px 4px; border-radius: 999px; background: #F6E9CC">Always scheming</span></div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="regulars" style="padding: 88px 32px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<div style="font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 15px; color: #B32A18">The regulars</div>
+<h2 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; color: #1F6F6B">Everybody has a favorite stool.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px">
+<article style="background: #FFF8E7; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<img src="../images/cooks-lagoon/walt.2df4a1a6.webp" alt="Walt: an old man with a white beard and a battered straw hat, laughing" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; border-radius: 8px" loading="lazy">
+<div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #B32A18; margin-top: 6px">The old-timer</div>
+<h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 36px; line-height: 1">Walt</h3>
+<p style="margin: 0">Dado&rsquo;s barback back in 1961. Still on the corner stool, still remembering everything, still not telling.</p>
+</article>
+<article style="background: #FFF8E7; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<img src="../images/cooks-lagoon/marcus.9b32d668.webp" alt="Marcus: tousled brown hair, glasses, an easy grin" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; border-radius: 8px" loading="lazy">
+<div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #B32A18; margin-top: 6px">The regular</div>
+<h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 36px; line-height: 1">Marcus</h3>
+<p style="margin: 0">Bookish, handsome and oblivious. Arrives with a paperback. Honey&rsquo;s crush, right up until his boyfriend walks in.</p>
+</article>
+<article style="background: #FFF8E7; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<img src="../images/cooks-lagoon/teva.85c55c1a.webp" alt="Teva: dark hair tied back, a carved bone pendant, a wide smile" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; border-radius: 8px" loading="lazy">
+<div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #B32A18; margin-top: 6px">The boyfriend</div>
+<h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 36px; line-height: 1">Teva</h3>
+<p style="margin: 0">Marcus&rsquo;s Tahitian partner. Always knows exactly what Marcus is going to order.</p>
+</article>
+<article style="background: #FFF8E7; border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<img src="../images/cooks-lagoon/tiger.6cd30ee3.webp" alt="Tiger, a striped tabby cat" style="width: 100%; aspect-ratio: 1 / 2; object-fit: cover; border-radius: 8px" loading="lazy">
+<img src="../images/cooks-lagoon/cyclone.ef2d7323.webp" alt="Cyclone, a black and white cat" style="width: 100%; aspect-ratio: 1 / 2; object-fit: cover; border-radius: 8px" loading="lazy">
+</div>
+<div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #B32A18; margin-top: 6px">The staff</div>
+<h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 36px; line-height: 1">Tiger &amp; Cyclone</h3>
+<p style="margin: 0">The bar cats. They rule the rum shelves and have opinions about every customer.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section style="background: #B32A18; color: #FFF8E7; padding: 72px 32px">
+<div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; text-align: center; align-items: center">
+<div style="font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 15px">The house rule</div>
+<p style="margin: 0; font-family: 'Kaushan Script', cursive; font-size: clamp(36px, 5vw, 56px); line-height: 1.1">Is it magic, or is it just the booze?</p>
+<p style="margin: 0; font-size: 20px; max-width: 640px">Strange things seem to happen at Cook&rsquo;s Lagoon. Is there some mystical force at work, or is it just coincidence? Or is it just the rum?</p>
+</div>
+</section>
+
+<section id="issues" class="dark" style="background: #0B0806; color: #F6E9CC; padding: 72px 32px 96px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; align-items: center">
+<img src="../images/cooks-lagoon/logo.15c35b76.webp" alt="Cinnamon &amp; Honey" style="width: min(560px, 100%); mix-blend-mode: lighten" loading="lazy">
+<p style="margin: 0; max-width: 620px; text-align: center; font-size: 20px">Every issue is one night at the bar and one legend out of Dado&rsquo;s box. Twenty-two pages, complete in itself.</p>
+<div style="width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; align-items: start">
+<article style="display: flex; flex-direction: column; gap: 14px">
+<img src="../images/cooks-lagoon/cover1.99ecc947.webp" alt="Issue 1 cover: Cinnamon and Honey back to back in front of the bar, under the title Pele's Kiss" style="width: 100%; border-radius: 6px; box-shadow: 0 12px 36px rgba(0,0,0,.6)" loading="lazy">
+<div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #F3D68A; margin-top: 8px">Issue #1 &middot; December 2026</div>
+<h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 38px; line-height: 1; color: #FFF8E7">Pele&rsquo;s Kiss</h3>
+<p style="margin: 0">Honey falls for a handsome customer with a paperback and talks Cinnamon into opening Dado&rsquo;s box for a legendary love potion. Every attempt misfires: hiccups, bubbles, blurted truths and a lapful of cats.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px"><a class="btn btn-gold" href="../issues/cinnamon-and-honey/reader.html" data-reader="../issues/cinnamon-and-honey/reader.html" data-label="Cinnamon and Honey, Issue 1: Pele's Kiss">Read it here</a><a class="btn btn-ghost" href="https://a.co/d/03DE0g9q" target="_blank" rel="noopener">On Kindle</a></div>
+</article>
+<article style="display: flex; flex-direction: column; gap: 14px">
+<img src="../images/cooks-lagoon/cover2.65b09412.webp" alt="Issue 2 cover: Cinnamon and Honey by candlelight in a storm, a scowling carved idol on the bar between them" style="width: 100%; border-radius: 6px; box-shadow: 0 12px 36px rgba(0,0,0,.6)" loading="lazy">
+<div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #F3D68A; margin-top: 8px">Issue #2 &middot; January 2027</div>
+<h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 38px; line-height: 1; color: #FFF8E7">Curse of the Stolen Idol</h3>
+<p style="margin: 0">A crate with no return address brings home the goddess who vanished in &rsquo;68. By nightfall couples are fighting, the cats are at war, a storm has killed the power, and Cinnamon and Honey are having their first real fight.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; align-items: center"><span style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #F3D68A">Coming in January 2027</span></div>
+</article>
+<article style="display: flex; flex-direction: column; gap: 14px">
+<div style="aspect-ratio: 720 / 1114; border: 2px dashed #6B5A3E; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; box-sizing: border-box">
+<div style="font-family: 'Kaushan Script', cursive; font-size: 54px; line-height: 1; color: #F3D68A">Last Call</div>
+<div style="font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 15px">Coming soon</div>
+</div>
+<div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; color: #F3D68A; margin-top: 8px">Issue #3</div>
+<h3 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: 38px; line-height: 1; color: #FFF8E7">Last Call</h3>
+<p style="margin: 0">A fortune teller walks in and gives Honey a reading. She has until last call to find out whether it comes true.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="drinks" style="padding: 88px 32px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 720px">
+<div style="font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 15px; color: #B32A18">From Dado&rsquo;s recipe box</div>
+<h2 style="margin: 0; font-family: 'Kaushan Script', cursive; font-weight: 400; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; color: #1F6F6B">The drinks are real.</h2>
+<p style="margin: 0">Each issue ends with the recipe that caused all the trouble. Make them at home. We take no responsibility for what happens before sunrise.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: flex-start; justify-content: center">
+<img src="../images/cooks-lagoon/recipe.5c25e0c8.webp" alt="A stained, handwritten recipe card for Pele&rsquo;s Kiss from Dado&rsquo;s recipe box, with the recipe for Dado&rsquo;s Mix number 6" style="transform: rotate(-2deg); flex: 0 1 480px; width: 480px; min-width: 0; filter: drop-shadow(0 8px 16px rgba(43,26,16,.22))" loading="lazy">
+<img src="../images/cooks-lagoon/idol.a52e8d00.webp" alt="A stained, handwritten recipe card for the Stolen Idol from Dado&rsquo;s recipe box, with instructions for the flaming lime shell" style="transform: rotate(2deg); flex: 0 1 480px; width: 480px; min-width: 0; filter: drop-shadow(0 8px 16px rgba(43,26,16,.22))" loading="lazy">
+</div>
+<p style="margin: 0; font-size: 16px; color: #5A4330; text-align: center">Please drink responsibly, and blow out the lime shell before you sip.</p>
+</div>
+</section>
+
+<footer style="background: #12423F; color: #FFF8E7; padding: 40px 32px">
+<div class="dark" style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<div style="font-family: 'Kaushan Script', cursive; font-size: 34px; line-height: 1">Cook&rsquo;s Lagoon</div>
+<div style="font-size: 16px"><em>Cinnamon &amp; Honey</em> is written, designed and published by Kendrick J. Wallace. Rated Teen (13+).</div>
+<a href="../" style="font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 14px">&larr; Back to Bang! Bam! Boom!</a>
+</div>
+</footer>
+
+</div>
+
+<div class="cl-reader" id="cl-reader" hidden role="dialog" aria-modal="true" aria-label="Comic reader">
+  <div class="cl-reader-panel" id="cl-reader-panel">
+    <button class="cl-reader-close" id="cl-reader-close" type="button">Close &#10005;</button>
+    <iframe id="cl-reader-frame" title="Comic reader" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reader = document.getElementById('cl-reader');
+  var panel  = document.getElementById('cl-reader-panel');
+  var frame  = document.getElementById('cl-reader-frame');
+  var close  = document.getElementById('cl-reader-close');
+  var lastFocus = null;
+
+  /* Whole device pixels. A panel on a half pixel makes the flip reader show a
+     hairline seam down the gutter mid-turn, which is what this avoids. */
+  function snap(){
+    if (reader.hidden) return;
+    var dpr = window.devicePixelRatio || 1;
+    var px = function(v){ return Math.round(v * dpr) / dpr; };
+    var pad = parseFloat(getComputedStyle(reader).paddingLeft) || 0;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = Math.min(1180, vw - 2 * pad);
+    var h = Math.min(920,  vh - 2 * pad);
+    /* Even, so the interior inside the 2px borders is even too. */
+    w = Math.max(2, Math.floor(w / 2) * 2);
+    h = Math.max(2, Math.floor(h / 2) * 2);
+    panel.style.position = 'absolute';
+    panel.style.width  = w + 'px';
+    panel.style.height = h + 'px';
+    panel.style.left = px((vw - w) / 2) + 'px';
+    panel.style.top  = px((vh - h) / 2) + 'px';
+  }
+
+  function open(src, label){
+    if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+    reader.setAttribute('aria-label', label);
+    lastFocus = document.activeElement;
+    /* Hide the page before the overlay is revealed, never after: the backdrop
+       is composited the moment it appears, and on iOS that snapshot can
+       outlive a later change. */
+    document.body.classList.add('cl-reading');
+    document.body.style.overflow = 'hidden';
+    reader.hidden = false;
+    snap();
+    close.focus();
+  }
+
+  function shut(){
+    if (reader.hidden) return;
+    reader.hidden = true;
+    document.body.style.overflow = '';
+    document.body.classList.remove('cl-reading');
+    if (lastFocus) lastFocus.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-reader]'), function(b){
+    b.addEventListener('click', function(e){
+      e.preventDefault();
+      open(b.getAttribute('data-reader'), b.getAttribute('data-label'));
+    });
+  });
+  close.addEventListener('click', shut);
+  window.addEventListener('resize', snap);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') shut(); });
+  /* A click on the dim surround, but not inside the panel, closes it. */
+  reader.addEventListener('click', function(e){ if (e.target === reader) shut(); });
+  /* Escape pressed inside the frame cannot reach this document directly. */
+  window.addEventListener('message', function(e){ if (e.data === 'close-reader') shut(); });
+})();
+</script>
+</body>
+</html>
