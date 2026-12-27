@@ -30,6 +30,14 @@ images/**/*.tiff
 images/**/*.psd
 !images/logo-*.png
 
+# Share cards: the picture a link preview shows in Messages, Facebook, Slack
+# and the like. These are finished 1200x630 web assets rather than source art
+# — the thing the page points at, not the thing it was made from — so they are
+# kept, the way the logos are. They are named for their contents, so a revised
+# card arrives under a new name and no exception has to change.
+!images/share-*.png
+!images/share-*.jpg
+
 # Never. This repo is public and has no backend.
 .env
 .env.*

@@ -140,6 +140,29 @@ EXTRA_ASSETS = {
     'poster': (ROOT / 'images' / 'Cinnamon and Honey Poster.png', '800'),
 }
 
+# The share card: the picture Messages, Facebook, Slack and the rest draw when
+# someone pastes a link to this page. Until 27 December 2026 this pointed at
+# Issue 1's cover, which is 720x1114 portrait where every major platform builds
+# its preview tile at 1200x630, so it arrived cropped or pillarboxed; and it was
+# a WebP, which Facebook takes but link preview clients are uneven about.
+#
+# This one is Ken's Paradise Air boarding pass, drawn 27 December 2026 -- the
+# same ticket that links here from the front page, so the card and the link
+# are the same object. It carries the orange brand bar his Bang Bam Boom card
+# carries, and the two read as a set.
+#
+# Saved as a JPEG at q95, 241K against 808K as a PNG. The artwork is printed
+# paper with grain all through it, which hides JPEG ringing: compared at 2x on
+# the hard cream-on-green type edges, the two are indistinguishable.
+#
+# Made by hand rather than in this script on purpose. Flattening and
+# re-encoding would mean a real image library, where the only thing this build
+# needs is cwebp, and a share card changes about as often as the logo does.
+# The name carries a content hash like everything else under images/, so a new
+# card arrives at a new address and no cache has to expire: to replace it,
+# drop the file in and change this one line.
+SHARE_CARD = 'images/share-cooks-lagoon.a4045344.jpg'
+
 # The recipe cards are shown at up to 480 CSS px, so 1000 covers a 2x screen.
 CARD_WIDTH = '1000'
 
@@ -600,11 +623,20 @@ def build():
         '<meta property="og:title" content="Cook\u2019s Lagoon | Cinnamon &amp; Honey">\n'
         '<meta property="og:description" content="Is it magic, or is it just the booze? '
         'Home of the comic Cinnamon &amp; Honey.">\n'
-        f'<meta property="og:image" content="https://bangbamboom.com/{mapping["assets/cover1.jpg"][3:]}">\n'
+        f'<meta property="og:image" content="https://bangbamboom.com/{SHARE_CARD}">\n'
+        '<meta property="og:image:width" content="1200">\n'
+        '<meta property="og:image:height" content="630">\n'
+        '<meta property="og:image:alt" content="A vintage Paradise Air boarding pass to '
+        'Cook\u2019s Lagoon, French Polynesia, printed over a lagoon, a palm and a '
+        'thatched beach bar at sunset.">\n'
         '<meta property="og:url" content="https://bangbamboom.com/cooks-lagoon/">\n'
         '<meta property="og:type" content="website">\n'
         '<meta name="twitter:card" content="summary_large_image">\n'
     )
+    # The card is not produced by this build, so check it is actually there
+    # rather than shipping a page whose preview silently 404s.
+    if not (ROOT / SHARE_CARD).exists():
+        fail(f'share card missing: {SHARE_CARD}')
     anchor = '<link rel="preload" href="fonts/josefin-sans-latin.woff2"'
     s = sub1(s, anchor, meta + anchor, 'head metadata anchor')
 

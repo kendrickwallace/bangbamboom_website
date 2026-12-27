@@ -9,8 +9,25 @@
 <link rel="apple-touch-icon" href="images/logo-256.png">
 <meta property="og:title" content="Bang Bam Boom">
 <meta property="og:description" content="A complete comic creation and publishing platform for traditional artists and AI-assisted creators alike.">
-<meta property="og:image" content="images/logo-512.png">
+<!-- The share card: what Messages, Facebook, Slack and the rest draw when
+     someone pastes a link to this page. The address has to be absolute. A
+     relative one has no site name in front of it, and the machine fetching it
+     is on another network with nothing to resolve it against, so the card
+     comes through with no picture at all. That is what was happening here
+     until 27 December 2026.
+     1200x630 is the ratio every major platform builds its preview tile
+     around. Stating the size lets a client lay the tile out before the image
+     has finished downloading, so the card does not reflow.
+     PNG rather than WebP on purpose: Facebook takes WebP now, but link
+     preview clients are uneven about it, and an unsupported format here is a
+     blank tile rather than a slightly larger download. -->
+<meta property="og:image" content="https://bangbamboom.com/images/share-bangbamboom.4cf0f334.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bang! Bam! Boom! — a comic production studio in a browser. Write it. Design it. Create it.">
+<meta property="og:url" content="https://bangbamboom.com/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --ground:#14110E;
