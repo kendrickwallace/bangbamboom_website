@@ -207,12 +207,35 @@ h1 .sub{color:var(--accent);font-weight:600}
    and they should not look like the same kind of thing. */
 .issue-actions{margin-top:4px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .issue-actions .issue-cta{margin-top:0}
-.issue-home{
-  font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);text-decoration:none;
-  border-bottom:1px solid var(--rule);padding-bottom:2px;
+/* A Paradise Air boarding pass to Cook's Lagoon, drawn by Ken on
+   27 December 2026, in place of the text link that used to sit here. The
+   comment above still holds: this is the one that navigates, and it now looks
+   nothing like the READ NOW button, which is the point.
+   It takes its own line rather than sitting beside the button. That is forced,
+   not chosen: the actions row is 312px wide and the button takes 122 of it, so
+   anything that fits alongside lands near 190px -- about a fifth of the
+   artwork's width, at which the Paradise Air script and the barcode turn to
+   mush. 312px is the full column, and the card still matches the Victoria
+   Clarke card beside it exactly: measured at 1440px, covers aligned to 0px and
+   card heights identical.
+   The alt text carries the words the picture does, because the picture is the
+   link's only label. */
+.issue-ticket{
+  display:block;flex:0 0 100%;width:100%;max-width:312px;
+  line-height:0;border-radius:7px;overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,.45);
+  transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
 }
-.issue-home:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.issue-ticket img{display:block;width:100%;height:auto}
+.issue-ticket:hover{
+  transform:translateY(-2px);filter:brightness(1.05);
+  box-shadow:0 10px 24px rgba(0,0,0,.55);
+}
+.issue-ticket:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion: reduce){
+  .issue-ticket{transition:none}
+  .issue-ticket:hover{transform:none}
+}
 
 /* ---------- reader overlay ---------- */
 /* A pane over the page, not a replacement for it: the site stays visible
@@ -464,7 +487,7 @@ body.reading .page{visibility:hidden}
           <div class="issue-actions">
             <button class="issue-cta" type="button"
                     data-reader="issues/cinnamon-and-honey/reader.html" data-label="Cinnamon and Honey, Issue 1">READ NOW</button>
-            <a class="issue-home" href="cooks-lagoon/">Visit Cook’s Lagoon →</a>
+            <a class="issue-ticket" href="cooks-lagoon/"><img src="images/paradise-air-cooks-lagoon.279a506e.webp" alt="Visit Cook’s Lagoon" width="900" height="353" loading="lazy"></a>
           </div>
         </div>
       </article>
