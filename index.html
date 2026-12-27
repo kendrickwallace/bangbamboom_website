@@ -195,7 +195,12 @@ h1 .sub{color:var(--accent);font-weight:600}
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
   gap:28px 36px;max-width:1000px;width:100%;
 }
-.issue-card{display:flex;gap:20px;align-items:center;min-width:0}
+/* The card is a column now: the cover-and-text row, then a placard
+   beneath it that spans the card. Both cards carry one — Cinnamon and
+   Honey a ticket through to Cook’s Lagoon, Victoria Clarke a note that
+   hers is not built yet — so the two cards keep the same shape. */
+.issue-card{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0}
+.issue-body{display:flex;gap:20px;align-items:center;min-width:0;width:100%}
 .issue-cover{
   /* height:auto is load-bearing: the img's height attribute is a
      presentational hint and would otherwise set the height outright,
@@ -219,11 +224,6 @@ h1 .sub{color:var(--accent);font-weight:600}
   font:600 13px var(--sans);letter-spacing:.08em;cursor:pointer;
 }
 .issue-cta:hover{background:var(--accent);color:var(--ground)}
-/* The issue's own corner of the site, beside the reader button. A link, not
-   a second button: READ NOW opens the reader in place, this one navigates,
-   and they should not look like the same kind of thing. */
-.issue-actions{margin-top:4px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.issue-actions .issue-cta{margin-top:0}
 /* A Paradise Air boarding pass to Cook's Lagoon, drawn by Ken on
    27 December 2026, in place of the text link that used to sit here. The
    comment above still holds: this is the one that navigates, and it now looks
@@ -238,7 +238,7 @@ h1 .sub{color:var(--accent);font-weight:600}
    The alt text carries the words the picture does, because the picture is the
    link's only label. */
 .issue-ticket{
-  display:block;flex:0 0 100%;width:100%;max-width:312px;
+  display:block;width:100%;max-width:312px;
   line-height:0;border-radius:7px;overflow:hidden;
   box-shadow:0 6px 18px rgba(0,0,0,.45);
   transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
@@ -249,6 +249,53 @@ h1 .sub{color:var(--accent);font-weight:600}
   box-shadow:0 10px 24px rgba(0,0,0,.55);
 }
 .issue-ticket:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Victoria Clarke has no world page yet, so her card carries a placeholder
+   where Cinnamon and Honey carries the ticket. Same footprint, deliberately:
+   aspect-ratio 900/353 is the ticket artwork's own shape, so the two cards
+   stay the same height and the row still reads as a pair.
+   Drawn as a ticket outline rather than a plain box, so it reads as another
+   ticket to another destination that is not ready yet: the notches and the
+   stub perforation are taken off the real artwork's own measurements.
+   Dashed, because that is how the Cook's Lagoon page already draws its
+   unbuilt Issue 3 cover, so the site says "not yet" this way. Dimmed rather
+   than bright, because this is the one thing in the row that is not
+   interactive and should not outshout the live link beside it — but not as
+   dim as --rule, which at 1.35:1 against the ground was invisible. --dim is
+   4.5:1 and is the colour of the label too, so the whole placard reads as
+   one object. */
+.issue-soon{
+  position:relative;
+  width:100%;max-width:312px;aspect-ratio:900/353;
+  display:flex;align-items:center;justify-content:center;
+  /* The text sits in the body of the ticket, not across the whole outline,
+     so it clears the stub the way the real one's lettering does. */
+  padding-right:20%;box-sizing:border-box;
+  border:1px dashed var(--dim);border-radius:7px;
+  color:var(--dim);background:rgba(255,255,255,.055);
+  font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;
+}
+/* The notches bitten out of the long edges. Each is a disc in the page's own
+   colour sitting half off the edge, so it removes a semicircle of the body
+   and the border together — which is what a notch is. 14px across bites about
+   2% of the width, which is what the artwork's own notches measure.
+   This is why the body above carries a faint fill rather than none. A notch
+   reads as an absence of something; with nothing to take away, the same discs
+   came out as rings sitting on the outline, and clipping them to arcs looked
+   like a rendering fault. Both were tried in the browser at 1x and 2x. */
+.issue-soon::before,.issue-soon::after{
+  content:"";position:absolute;top:50%;margin-top:-7px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--ground);
+}
+.issue-soon::before{left:-7px}
+.issue-soon::after{right:-7px}
+/* The perforation the stub tears along. 80% is measured off the artwork:
+   its printed line falls at 79.9% of the width. */
+.issue-soon > span::before{
+  content:"";position:absolute;top:9px;bottom:9px;left:80%;
+  border-left:1px dashed var(--dim);
+}
 @media (prefers-reduced-motion: reduce){
   .issue-ticket{transition:none}
   .issue-ticket:hover{transform:none}
@@ -348,11 +395,11 @@ body.reading .page{visibility:hidden}
   .steps{grid-template-columns:1fr;margin-bottom:32px}
   .step-shot{max-height:420px}
   .gate{padding:16px var(--pad) 28px}
-  .issue-card{flex-direction:column;text-align:center;gap:16px}
-  /* The card centres on a phone, so its row of actions has to centre too —
-     align-self on the button alone would not move the row. */
+  .issue-body{flex-direction:column;text-align:center;gap:16px}
+  /* The card centres on a phone, so the button and the placard beneath it
+     have to centre too — align-self on the button alone would not move them. */
+  .issue-card{align-items:center}
   .issue-cta{align-self:center}
-  .issue-actions{justify-content:center}
   .reader{padding:12px}
 }
 
@@ -486,27 +533,30 @@ body.reading .page{visibility:hidden}
     <div class="issue-kicker">Made with Bang Bam Boom</div>
     <div class="issue-shelf">
       <article class="issue-card">
-        <img class="issue-cover" src="images/cover-victoria-clarke.684dfc3e.webp" alt="Cover of Victoria Clarke and the Galton Conspiracy, Issue 1" width="520" height="800" loading="lazy">
-        <div class="issue-text">
-          <div class="issue-title">Victoria Clarke and the Galton Conspiracy</div>
-          <div class="issue-meta">Issue 1 · 20 pages</div>
-          <div class="issue-blurb">Written, designed, drawn and lettered in the browser — start to finish, nothing drawn without approval.</div>
-          <button class="issue-cta" type="button"
-                  data-reader="issues/victoria-clarke/reader.html" data-label="Victoria Clarke and the Galton Conspiracy, Issue 1">READ NOW</button>
-        </div>
-      </article>
-      <article class="issue-card">
-        <img class="issue-cover" src="images/cover-cinnamon-and-honey.f872f1c5.webp" alt="Cover of Cinnamon and Honey, Issue 1" width="520" height="800" loading="lazy">
-        <div class="issue-text">
-          <div class="issue-title">Cinnamon and Honey</div>
-          <div class="issue-meta">Issue 1 · 22 pages<span class="issue-rating">TEEN 13+</span></div>
-          <div class="issue-blurb"><em>Pele’s Kiss</em> — at Cook’s Lagoon, Cinnamon and Honey keep one bottle locked away: one sip and you fall for whoever hands it to you. Tonight the box comes open.</div>
-          <div class="issue-actions">
+        <div class="issue-body">
+          <img class="issue-cover" src="images/cover-victoria-clarke.684dfc3e.webp" alt="Cover of Victoria Clarke and the Galton Conspiracy, Issue 1" width="520" height="800" loading="lazy">
+          <div class="issue-text">
+            <div class="issue-title">Victoria Clarke and the Galton Conspiracy</div>
+            <div class="issue-meta">Issue 1 · 20 pages</div>
+            <div class="issue-blurb">Written, designed, drawn and lettered in the browser — start to finish, nothing drawn without approval.</div>
             <button class="issue-cta" type="button"
-                    data-reader="issues/cinnamon-and-honey/reader.html" data-label="Cinnamon and Honey, Issue 1">READ NOW</button>
-            <a class="issue-ticket" href="cooks-lagoon/"><img src="images/paradise-air-cooks-lagoon.279a506e.webp" alt="Visit Cook’s Lagoon" width="900" height="353" loading="lazy"></a>
+                    data-reader="issues/victoria-clarke/reader.html" data-label="Victoria Clarke and the Galton Conspiracy, Issue 1">READ NOW</button>
           </div>
         </div>
+        <div class="issue-soon"><span>Coming soon</span></div>
+      </article>
+      <article class="issue-card">
+        <div class="issue-body">
+          <img class="issue-cover" src="images/cover-cinnamon-and-honey.f872f1c5.webp" alt="Cover of Cinnamon and Honey, Issue 1" width="520" height="800" loading="lazy">
+          <div class="issue-text">
+            <div class="issue-title">Cinnamon and Honey</div>
+            <div class="issue-meta">Issue 1 · 22 pages<span class="issue-rating">TEEN 13+</span></div>
+            <div class="issue-blurb"><em>Pele’s Kiss</em> — at Cook’s Lagoon, Cinnamon and Honey keep one bottle locked away: one sip and you fall for whoever hands it to you. Tonight the box comes open.</div>
+            <button class="issue-cta" type="button"
+                    data-reader="issues/cinnamon-and-honey/reader.html" data-label="Cinnamon and Honey, Issue 1">READ NOW</button>
+          </div>
+        </div>
+        <a class="issue-ticket" href="cooks-lagoon/"><img src="images/paradise-air-cooks-lagoon.279a506e.webp" alt="Visit Cook’s Lagoon" width="900" height="353" loading="lazy"></a>
       </article>
     </div>
   </section>
