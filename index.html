@@ -38,6 +38,12 @@
   --muted:#A99E90;
   --dim:#857A6C;
   --accent:#F07020;
+  /* The cream the Paradise Air ticket is printed on, sampled from the
+     artwork: its single most common colour, 18% of the image. Borrowed by
+     the COMING SOON placard so the two read as a matched pair. Deliberately
+     not --accent, which is this site’s interactive colour and would promise
+     a click the placard does not have. */
+  --ticket:#FCE8C1;
   --lift:#FFB27A;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,Menlo,Consolas,monospace;
@@ -258,12 +264,17 @@ h1 .sub{color:var(--accent);font-weight:600}
    ticket to another destination that is not ready yet: the notches and the
    stub perforation are taken off the real artwork's own measurements.
    Dashed, because that is how the Cook's Lagoon page already draws its
-   unbuilt Issue 3 cover, so the site says "not yet" this way. Dimmed rather
-   than bright, because this is the one thing in the row that is not
-   interactive and should not outshout the live link beside it — but not as
-   dim as --rule, which at 1.35:1 against the ground was invisible. --dim is
-   4.5:1 and is the colour of the label too, so the whole placard reads as
-   one object. */
+   unbuilt Issue 3 cover, so the site says "not yet" this way.
+   Drawn in --ticket, the cream off the artwork itself. It was --dim first,
+   on the theory that the one thing in the row that is not interactive should
+   not outshout the live link beside it. Seen on the real site that was the
+   wrong trade twice over: --dim on this fill measures 3.95:1, under the 4.5:1
+   floor for text this size, and a cool grey next to a warm printed ticket
+   reads as a disabled control rather than as a ticket. The cream is 12.5:1
+   and shares the artwork's temperature, so the pair reads as one printed and
+   one not printed yet. Restraint is carried by the dashed line and the flat
+   fill instead, which is where it belongs: the ticket is photographic and
+   this is a drawing of one, so it stays quieter without being faint. */
 .issue-soon{
   position:relative;
   width:100%;max-width:312px;aspect-ratio:900/353;
@@ -271,8 +282,11 @@ h1 .sub{color:var(--accent);font-weight:600}
   /* The text sits in the body of the ticket, not across the whole outline,
      so it clears the stub the way the real one's lettering does. */
   padding-right:20%;box-sizing:border-box;
-  border:1px dashed var(--dim);border-radius:7px;
-  color:var(--dim);background:rgba(255,255,255,.055);
+  border:1px dashed var(--ticket);border-radius:7px;
+  /* The fill is --ticket at 10%, written out because rgba() cannot take a
+     custom property. Still load-bearing for the notches below, and now doing
+     a second job: a warm body rather than a grey one. */
+  color:var(--ticket);background:rgba(252,232,193,.10);
   font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;
 }
 /* The notches bitten out of the long edges. Each is a disc in the page's own
@@ -294,7 +308,7 @@ h1 .sub{color:var(--accent);font-weight:600}
    its printed line falls at 79.9% of the width. */
 .issue-soon > span::before{
   content:"";position:absolute;top:9px;bottom:9px;left:80%;
-  border-left:1px dashed var(--dim);
+  border-left:1px dashed var(--ticket);
 }
 @media (prefers-reduced-motion: reduce){
   .issue-ticket{transition:none}
