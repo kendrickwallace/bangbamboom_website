@@ -46,8 +46,14 @@ IMG_DIR = ROOT / 'images' / 'cooks-lagoon'
 # nowhere yet, so it gets a date instead of a button.
 KINDLE = {
     1: 'https://a.co/d/03DE0g9q',
+    # Issue 2 went on sale 1 January 2027. Ken confirmed it live that day;
+    # the short link resolves to ASIN B0HTX7T67W.
+    2: 'https://a.co/d/0ezArR3O',
 }
-ISSUE_2_STATUS = 'Coming in January 2027'
+# ISSUE_2_STATUS held 'Coming in January 2027' and is gone with the status
+# line it filled: the issue is out, so the card carries buttons like Issue
+# 1's instead. The kicker above the title still reads 'Issue #2 - January
+# 2027', which was a promise and is now a publication date.
 
 # Issue 1's first review, published 31 December 2026 by University of Meta
 # Studies and shown at the foot of the issues section.
@@ -75,19 +81,30 @@ REVIEW = {
 }
 
 
-# The one issue with a reader on the site.
-READER_SRC = '../issues/cinnamon-and-honey/reader.html'
+# The issues with a reader on the site. Issue 2 joined on 1 January 2027,
+# built by tools/build-issue.py from layout-lab release-11 -- the same build
+# as the PDF Ken published to Amazon, checked by hashing the two files rather
+# than by trusting the dates on them.
+READER_SRC = {
+    1: '../issues/cinnamon-and-honey/reader.html',
+    2: '../issues/cinnamon-and-honey-2/reader.html',
+}
 # The apostrophe is a typographic one (&rsquo;), and that is load-bearing, not
 # just good manners. Netlify's asset post-processing rewrites every <a> whose
 # href points at a .html page, to serve it at an extensionless "pretty" URL,
 # and re-serialises the whole tag in single quotes as it goes. Given a plain
 # ASCII ' in a neighbouring attribute it emits a backslash escape, which HTML
 # does not have: the browser ends the value at the backslash and reads the
-# rest as junk attributes. This link is the only <a> on the page pointing at
-# a .html file, so it is the only one exposed, and it carries a label that
-# wants an apostrophe. A &rsquo; gives Netlify nothing to escape. The guard in
-# step 11 keeps it that way.
-READER_LABEL = 'Cinnamon and Honey, Issue 1: Pele&rsquo;s Kiss'
+# rest as junk attributes. These links are the only <a> tags on the page
+# pointing at a .html file, so they are the only ones exposed. Issue 1's
+# label wants an apostrophe, and a &rsquo; gives Netlify nothing to escape.
+# Issue 2's title has none to begin with, but it is written to the same rule
+# on purpose: the rule is about labels, not about which title happens to need
+# it today. The guard in step 11 keeps both honest.
+READER_LABEL = {
+    1: 'Cinnamon and Honey, Issue 1: Pele&rsquo;s Kiss',
+    2: 'Cinnamon and Honey, Issue 2: Curse of the Stolen Idol',
+}
 
 # ---------------------------------------------------------------------------
 # Copy the site says that the design file does not.
@@ -843,26 +860,38 @@ def build():
     s = s[:i] + sec[:h0] + rail + sec[g1:] + s[end:]
 
     # 6. Issue buttons ------------------------------------------------------
-    # Both issue articles carry the same button markup, so they are replaced
-    # in document order: the first is Issue 1, the second Issue 2.
+    # Both issue articles carry the same placeholder button markup, so they
+    # are replaced in document order: the first is Issue 1, the second Issue
+    # 2. Since 1 January 2027 they get the same pair of buttons as each
+    # other -- Issue 2 used to carry a release date here instead, because it
+    # was neither readable on the site nor for sale. Now it is both.
+    #
+    # The reader link is a real href as well as a data-reader, so it still
+    # works with the overlay's script disabled; step 9's handler calls
+    # preventDefault when it is not.
     buttons = ('<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">'
                '<a class="btn btn-gold" href="#">Read it here</a>'
                '<a class="btn btn-ghost" href="#">On Kindle</a></div>')
     if s.count(buttons) != 2:
         fail(f'expected 2 issue button blocks, found {s.count(buttons)}')
 
-    issue1 = ('<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">'
-              f'<a class="btn btn-gold" href="{READER_SRC}" data-reader="{READER_SRC}" '
-              f'data-label="{READER_LABEL}">Read it here</a>'
-              f'<a class="btn btn-ghost" href="{KINDLE[1]}" target="_blank" '
-              'rel="noopener">On Kindle</a></div>')
-    # Issue 2 is not readable on the site and is not for sale anywhere yet, so
-    # it carries its release date rather than a button that goes nowhere.
-    issue2 = ('<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; align-items: center">'
-              '<span style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; '
-              f'font-size: 14px; color: #F3D68A">{ISSUE_2_STATUS}</span></div>')
-    s = s.replace(buttons, issue1, 1)
-    s = sub1(s, buttons, issue2, 'Issue 2 buttons')
+    # The two placeholders are identical, so sub1's exactly-one rule cannot
+    # be used inside the loop; the count above does that job once, and the
+    # check below confirms both were consumed.
+    for n in (1, 2):
+        if n not in READER_SRC or n not in READER_LABEL or n not in KINDLE:
+            fail(f'issue {n} is missing a reader source, label or Kindle link')
+        if not (ROOT / READER_SRC[n].replace('../', '', 1)).is_file():
+            fail(f'issue {n} reader is missing: {READER_SRC[n]}')
+        s = s.replace(buttons,
+                      '<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px">'
+                      f'<a class="btn btn-gold" href="{READER_SRC[n]}" '
+                      f'data-reader="{READER_SRC[n]}" '
+                      f'data-label="{READER_LABEL[n]}">Read it here</a>'
+                      f'<a class="btn btn-ghost" href="{KINDLE[n]}" target="_blank" '
+                      'rel="noopener">On Kindle</a></div>', 1)
+    if buttons in s:
+        fail('an issue button placeholder was left unfilled')
 
     # 6b. Issue 1's first review ---------------------------------------------
     # At the foot of the issues section rather than inside Issue 1's own card:
