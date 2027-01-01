@@ -49,6 +49,32 @@ KINDLE = {
 }
 ISSUE_2_STATUS = 'Coming in January 2027'
 
+# Issue 1's first review, published 31 December 2026 by University of Meta
+# Studies and shown at the foot of the issues section.
+#
+# The quote is the craft paragraph rather than the livelier lines around it.
+# The reviewer opens on "TnA" and calls the book a fun, sexy "adult dramedy",
+# which is fair and is not the point. The card that sells this issue on the
+# front page carries a TEEN 13+ badge, and a pull quote about the cheesecake
+# sitting beside that badge argues with itself. This passage instead says the
+# writing is the best part, which is the stronger claim and the one the rest
+# of the site is already making.
+#
+# REALLY is the reviewer's own emphasis, kept as they set it. The quote is
+# their words unaltered; nothing is trimmed inside it, so there is no ellipsis
+# doing quiet work.
+REVIEW = {
+    'url': 'https://universityofmetastudies.com/cinnamon-honey-peles-kiss'
+           '-a-22-page-island-romp-with-real-storytelling/',
+    'outlet': 'University of Meta Studies',
+    'author': 'KL',
+    'score': '5 / 5',
+    'quote': 'The story, although only 22 pages long, is REALLY well '
+             'crafted. The characters are actually very well fleshed out in '
+             'very few words.',
+}
+
+
 # The one issue with a reader on the site.
 READER_SRC = '../issues/cinnamon-and-honey/reader.html'
 # The apostrophe is a typographic one (&rsquo;), and that is load-bearing, not
@@ -838,6 +864,42 @@ def build():
     s = s.replace(buttons, issue1, 1)
     s = sub1(s, buttons, issue2, 'Issue 2 buttons')
 
+    # 6b. Issue 1's first review ---------------------------------------------
+    # At the foot of the issues section rather than inside Issue 1's own card:
+    # the grid's three columns are independent, so a quote hung under one of
+    # them would simply make that column taller than its neighbours, and the
+    # row stops reading as a set of three. Across the bottom it belongs to the
+    # section, and the kicker says which issue it is about.
+    #
+    # Josefin Sans, not the Kaushan Script this page uses for display. Kaushan
+    # is a brush face and every other place it appears is seven words or
+    # fewer; this is thirty, with a word in caps inside it, and it turns to
+    # mush. The script stays for headings.
+    #
+    # The rule above it is the section's own gold at 22%, not a grey hairline,
+    # which on #0B0806 is the same mistake as --rule on the front page: a
+    # border nobody can see is not a quiet border, it is an absent one.
+    i = s.index('id="issues"')
+    end = s.index('</section>', i)
+    tail = '</div>\n</div>\n'
+    if not s[:end].endswith(tail):
+        fail('the issues section does not close the way step 6b expects')
+    cut = end - len('</div>\n')
+
+    quote = (
+        '<figure style="margin: 0; width: 100%; max-width: 780px; display: flex; '
+        'flex-direction: column; align-items: center; gap: 16px; text-align: center; '
+        'border-top: 1px solid rgba(243,214,138,.22); padding-top: 44px">\n'
+        '<div style="font-weight: 700; letter-spacing: .14em; text-transform: uppercase; '
+        f'font-size: 14px; color: #F3D68A">Issue #1 reviewed &middot; {REVIEW["score"]}</div>\n'
+        '<blockquote style="margin: 0; font-size: clamp(21px, 2.4vw, 26px); line-height: 1.45">'
+        f'&ldquo;{REVIEW["quote"]}&rdquo;</blockquote>\n'
+        f'<figcaption style="font-size: 16px; color: #C2AE8C">{REVIEW["author"]}, '
+        f'<a href="{REVIEW["url"]}" target="_blank" rel="noopener">{REVIEW["outlet"]}</a>'
+        '</figcaption>\n</figure>\n'
+    )
+    s = s[:cut] + quote + s[cut:]
+
     # 7. Remove the timeline ------------------------------------------------
     # Dropped on Ken's instruction, 25 December 2026. Two of its four entries
     # were the premises of Issues 1 and 2, sitting above the section that sells
@@ -936,11 +998,28 @@ def build():
                  f'&rsquo; instead: {tag}')
 
     # 10. Refuse to ship anything that phones out ----------------------------
-    off = re.findall(r'(?:src|href)="(https?://[^"]+)"', s)
-    allowed = tuple(KINDLE.values())
-    stray = [u for u in off if not u.startswith(allowed)]
+    # Two different risks, so two different rules. They used to share one
+    # allowlist, which was looser than it looked: it would have let a Kindle
+    # URL through as a src as readily as as a link.
+    #
+    # src= is this page loading something from somebody else's server: a font,
+    # a script, an image. That is what the no-CDN rule is about -- a reader
+    # should not depend on a third party staying up, and nobody else should
+    # get told who is reading. There is no src this page may ever carry, so
+    # there is no allowlist here.
+    #
+    # href= is the reader choosing to leave, which is not the same thing: the
+    # browser fetches nothing until they click. Those are allowed, but only
+    # the ones named below, so a stray link still has to be put here on
+    # purpose rather than arriving by accident.
+    loads = re.findall(r'src="(https?://[^"]+)"', s)
+    if loads:
+        fail(f'the page loads something off-site: {loads}')
+    links = re.findall(r'href="(https?://[^"]+)"', s)
+    allowed = tuple(KINDLE.values()) + (REVIEW['url'],)
+    stray = [u for u in links if not u.startswith(allowed)]
     if stray:
-        fail(f'off-site references left in the page: {stray}')
+        fail(f'off-site links that are not on the allowlist: {stray}')
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / 'index.html').write_text(s)
